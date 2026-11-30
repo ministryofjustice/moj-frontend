@@ -35,14 +35,23 @@
   display: flex;
   margin-top: govuk-spacing(3);
   margin-right: auto;
+  margin-bottom: govuk-spacing(3);
   flex-wrap: wrap;
   align-items: center;
   gap: govuk-spacing(2);
 
   @include govuk-media-query($from: "desktop") {
-    margin-top: 0;
     flex-wrap: nowrap;
     flex-shrink: 0;
+  }
+}
+
+.moj-header--with-account .moj-header__identity,
+.moj-header--with-navigation .moj-header__identity {
+  margin-bottom: 0;
+
+  @include govuk-media-query($from: "desktop") {
+    margin-top: 0;
   }
 }
 
@@ -117,10 +126,12 @@
 
 .moj-header__nav-list-item {
   padding-left: govuk-spacing(3);
+  margin-left: calc(govuk-spacing(3) * -1);
 
   @include govuk-media-query($from: "tablet") {
     padding-bottom: govuk-spacing(3);
     padding-left: 0;
+    margin-left: 0;
   }
 
   @include govuk-media-query($from: "desktop") {
@@ -149,7 +160,6 @@
 
   @include govuk-media-query($from: "desktop") {
     flex: 1 1 18ch;
-    max-width: min(100%, 32ch);
     align-self: center;
     margin-bottom: 0;
 
@@ -221,6 +231,15 @@
      */
     .moj-header__nav-list-item a {
       padding: 0 0 govuk-spacing(2);
+    }
+  }
+}
+
+.js-enabled .moj-header.js-inline {
+  @include govuk-media-query($from: "desktop") {
+    .moj-header__account {
+      /* nicer width and wrapping */
+      max-width: min(100%, 32ch);
     }
   }
 }
