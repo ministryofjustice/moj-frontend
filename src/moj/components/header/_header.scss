@@ -125,13 +125,13 @@
 }
 
 .moj-header__nav-list-item {
-  padding-left: govuk-spacing(3);
   margin-left: calc(govuk-spacing(3) * -1);
+  padding-left: govuk-spacing(3);
 
   @include govuk-media-query($from: "tablet") {
+    margin-left: 0;
     padding-bottom: govuk-spacing(3);
     padding-left: 0;
-    margin-left: 0;
   }
 
   @include govuk-media-query($from: "desktop") {
