@@ -261,7 +261,7 @@ describe('header', () => {
       )
       expect($navigation).toHaveAttribute('data-custom', 'navigation-value')
       expect(
-        $navigation.querySelectorAll('.moj-header__list-item')
+        $navigation.querySelectorAll('.moj-header__nav-list-item')
       ).toHaveLength(3)
     })
 
@@ -281,7 +281,7 @@ describe('header', () => {
       const $component = renderExample('with navigation')
 
       expect(
-        $component.querySelector('.moj-header__list-item span')
+        $component.querySelector('.moj-header__nav-list-item span')
       ).toHaveTextContent('Signed in as A.Name')
       expect(
         queryByRole($component, 'link', { name: 'Signed in as A.Name' })
@@ -304,7 +304,7 @@ describe('header', () => {
         getByRole($component, 'link', { name: 'Cases' }).querySelector('strong')
       ).toBeInTheDocument()
       expect(
-        $component.querySelector('.moj-header__list-item span strong')
+        $component.querySelector('.moj-header__nav-list-item span strong')
       ).toHaveTextContent('Signed in as A.Name')
       expect($component).not.toHaveTextContent('Ignored')
     })
@@ -316,7 +316,7 @@ describe('header', () => {
         getByRole($component, 'link', { name: '<strong>Cases</strong>' })
       ).toHaveAttribute('href', '/cases')
       expect(
-        $component.querySelector('.moj-header__list-item span')
+        $component.querySelector('.moj-header__nav-list-item span')
       ).toHaveTextContent('<strong>Signed in as A.Name</strong>')
       expect($component.querySelector('strong')).not.toBeInTheDocument()
     })
