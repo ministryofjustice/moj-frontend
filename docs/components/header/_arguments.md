@@ -4,7 +4,6 @@
 | ----------------- | ------ | -------- | --------------------------------------------------------------------------------------------------------------- |
 | organisationLabel | object | No       | Organisation name and link. See [organisationLabel](#organisationlabel).                                       |
 | serviceLabel      | object | No       | Service name and link. See [serviceLabel](#servicelabel).                                                       |
-| logoType          | string | No       | MOJ logo to display. Set to `crown` to display the crown logo; otherwise the MOJ crest is displayed.            |
 | tag               | object | No       | A [GOV.UK tag](https://design-system.service.gov.uk/components/tag/) to display next to the organisation and service names. See [tag](#tag).|
 | account           | object | No       | Account details and links. See [account](#account). Ignored if `slots.end` is provided.                                                           |
 | navigation        | object | No       | Navigation label and items. See [navigation](#navigation). Ignored if `account` or `slots.end` is provided.                                                    |
@@ -17,16 +16,14 @@
 
 | Name | Type   | Required | Description                                                                                         |
 | ---- | ------ | -------- | --------------------------------------------------------------------------------------------------- |
-| text | string | Yes      | If `html` is set, this is not required. Text for the organisation name. If `html` is provided, the `text`option will be ignored.                          |
-| html | string | Yes      | If `text` is set, this is not required. HTML for the organisation name. If `html` is provided, the `text`option will be ignored.                         |
+| text | string | Yes      | Text for the organisation name.                          |
 | href | string | No       | URL to link the organisation name to. If omitted, the name is displayed as text.                   |
 
 ### serviceLabel
 
 | Name | Type   | Required | Description                                                                  |
 | ---- | ------ | -------- | ---------------------------------------------------------------------------- |
-| text | string | Yes      | If `html` is set, this is not required. Text for the service name. If `html` is provided, the `text`option will be ignored.                   |
-| html | string | Yes      | If `text` is set, this is not required. HTML for the service name. If `html` is provided, the `text`option will be ignored.                  |
+| text | string | Yes      | Text for the service name.                   |
 | href | string | No       | URL to link the service name to. If omitted, the name is displayed as text. |
 
 ### account
@@ -45,8 +42,8 @@
 | Name | Type   | Required | Description                                                 |
 | ---- | ------ | -------- | ----------------------------------------------------------- |
 | href | string | Yes      | URL for the link. |
-| text | string | No       | If `html` is set, this is not required. Text for the link. If `html` is provided, the `text`option will be ignored. |
-| html | string | No       | If `text` is set, this is not required. HTML for the link. If `html` is provided, the `text`option will be ignored.          |
+| text | string | No       | Text for the link. |
+| attributes | object  | No       | HTML attributes (for example, data attributes) to add to the link.                                                     |
 
 ### navigation
 

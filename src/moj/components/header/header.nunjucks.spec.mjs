@@ -89,23 +89,23 @@ describe('header', () => {
       expect(queryByRole($component, 'link')).not.toBeInTheDocument()
     })
 
-    test.each(['labels with html', 'unlinked labels with html'])(
-      'renders %s instead of text',
-      (fixture) => {
-        const $component = renderExample(fixture)
+    test('omits labels with a URL but no text', () => {
+      const $component = renderExample('labels without text')
 
-        expect(
-          $component.querySelector('.moj-header__organisation-name strong')
-        ).toHaveTextContent('Ministry of Justice')
-        expect(
-          $component.querySelector('.moj-header__service-name strong')
-        ).toHaveTextContent('Service name')
-        expect($component).not.toHaveTextContent('Ignored')
-      }
-    )
+      expect(
+        $component.querySelector('.moj-header__organisation-name')
+      ).not.toBeInTheDocument()
+      expect(
+        $component.querySelector('.moj-header__service-name')
+      ).not.toBeInTheDocument()
+      expect(queryByRole($component, 'link')).not.toBeInTheDocument()
+    })
 
-    test('escapes text in linked and unlinked labels', () => {
-      const $component = renderExample('labels with escaped text')
+    test.each([
+      'labels with escaped text',
+      'unlinked labels with escaped text'
+    ])('escapes text in %s', (fixture) => {
+      const $component = renderExample(fixture)
 
       expect(
         $component.querySelector('.moj-header__organisation-name')
@@ -118,14 +118,6 @@ describe('header', () => {
   })
 
   describe('custom header options', () => {
-    test.each(['crown', 'crest'])('renders the %s logo', (type) => {
-      const $component = renderExample(`${type} logo`)
-
-      expect($component.querySelector('svg.moj-header__logo')).toHaveClass(
-        `moj-logo--${type}`
-      )
-    })
-
     test('adds classes and attributes to the correct containers', () => {
       const $component = renderExample('with classes and attributes')
       const $container = $component.querySelector('.moj-header__container')
@@ -162,7 +154,9 @@ describe('header', () => {
   describe('account', () => {
     test('renders the username and links with default link text', () => {
       const $component = renderExample('with account')
-      const $account = getByRole($component, 'navigation')
+      const $account = getByRole($component, 'navigation', {
+        name: 'Account navigation'
+      })
 
       expect($component).toHaveClass('moj-header--with-account')
       expect($account).toHaveClass('moj-header__account')
@@ -178,7 +172,7 @@ describe('header', () => {
       )
     })
 
-    test('supports custom navigation options and link text', () => {
+    test('supports custom navigation options, link text and link attributes', () => {
       const $component = renderExample('account with custom options')
       const $account = getByRole($component, 'navigation', {
         name: 'Your account'
@@ -189,28 +183,34 @@ describe('header', () => {
       expect(
         getByRole($account, 'link', { name: 'Update your account' })
       ).toHaveAttribute('href', '/account')
+      expect(
+        getByRole($account, 'link', { name: 'Update your account' })
+      ).toHaveAttribute('data-custom', 'manage-link-value')
       expect(getByRole($account, 'link', { name: 'Log out' })).toHaveAttribute(
         'href',
         '/sign-out'
       )
+      expect(getByRole($account, 'link', { name: 'Log out' })).toHaveAttribute(
+        'data-custom',
+        'sign-out-link-value'
+      )
     })
 
-    test('renders link HTML in preference to text and escapes the username', () => {
-      const $component = renderExample('account with html')
+    test('escapes the username and account link text', () => {
+      const $component = renderExample('account with escaped text')
       const $account = getByRole($component, 'navigation')
       const $username = $account.querySelector('.moj-header__user')
 
       expect($username).toHaveTextContent('<strong>A.Name</strong>')
-      expect($username.querySelector('strong')).not.toBeInTheDocument()
       expect(
         getByRole($account, 'link', {
-          name: 'Update your account'
-        }).querySelector('strong')
-      ).toBeInTheDocument()
+          name: '<strong>Update your account</strong>'
+        })
+      ).toHaveAttribute('href', '/account')
       expect(
-        getByRole($account, 'link', { name: 'Log out' }).querySelector('strong')
-      ).toBeInTheDocument()
-      expect($account).not.toHaveTextContent('Ignored')
+        getByRole($account, 'link', { name: '<strong>Log out</strong>' })
+      ).toHaveAttribute('href', '/sign-out')
+      expect($account.querySelector('strong')).not.toBeInTheDocument()
     })
 
     test('supports a username without account links', () => {
@@ -288,10 +288,12 @@ describe('header', () => {
       ).not.toBeInTheDocument()
     })
 
-    test('supports navigation without a label or an active item', () => {
-      const $component = renderExample('navigation without label')
+    test('supports navigation without an active item', () => {
+      const $component = renderExample('navigation without active item')
 
-      expect(getByRole($component, 'navigation')).toBeInTheDocument()
+      expect(
+        getByRole($component, 'navigation', { name: 'Service navigation' })
+      ).toBeInTheDocument()
       expect(
         getByRole($component, 'link', { name: 'Cases' })
       ).not.toHaveAttribute('aria-current')
