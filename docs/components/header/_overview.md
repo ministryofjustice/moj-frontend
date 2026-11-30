@@ -33,9 +33,7 @@ Do not use this component on:
 
 - public-facing services on the GOV.UK domain -- use the [GOV.UK header](https://design-system.service.gov.uk/components/header/)
 - DPS (Digital Prisons Services) -- use the [DPS header component (opens in Figma)](https://www.bbc.co.uk/news)
-- services on the Probation Digital Services (PDS) platform - use the [PDS header component](/probation/components/pds-header/)
-
-There's also the [Legal Aid Agency (LAA) header and navigation pattern (opens in Figma)](https://www.bbc.co.uk/news) for internal LAA services.
+- PDS (Probation Digital Services) - use the [PDS header component](/probation/components/pds-header/)
 
 If you need help choosing a header for an MOJ service, you can [contact the MOJ Design System team](https://design-patterns.service.justice.gov.uk/help/). 
 
@@ -46,3 +44,6 @@ The header component:
 - is commonly used with the [GOV.UK service navigation component](https://design-system.service.gov.uk/components/service-navigation/)
 - can be used with the [notification badge component](/components/notification-badge/)
 - can be used instead of the [GOV.UK generic header component](https://design-system.service.gov.uk/components/generic-header/) 
+
+There's also the [Legal Aid Agency (LAA) header and navigation pattern (opens in Figma)](https://www.bbc.co.uk/news) for internal LAA services.
+
