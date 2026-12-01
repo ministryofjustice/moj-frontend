@@ -11,12 +11,6 @@ eleventyComputed:
 
 Add the MOJ header component to the top of every page in your service. 
 
-You can add the following to it: 
-
-- 'custom' links
-- 'accounts area' links
-- 'flexible (or mixed)' links
-
 You can view [guidance on choosing a header](/components/header/#overview-tab).
 
 ### Header contents 
@@ -33,7 +27,13 @@ You can also add:
 - a user account area (5), for example, showing a username and sign-out link
 - other global links to organisation or platform-wide destinations, for example, to support or feedback
 
-You can use the HTML slot to add other items to the right of the header. 
+In Figma, the 3 options for the right of the header are called:
+
+- 'custom' links
+- 'accounts area' links
+- 'flexible (or mixed)' links
+
+You can use the component's HTML slot to add other items to the right of the header. 
 
 Keep global links in line (rather than stacked). 
 
@@ -57,7 +57,7 @@ You can make the organisation name a link too, but you do not need to. Avoid hav
 
 #### Example of the service name in the service navigation component
 
-<img src="{{ 'assets/images/header-service-navigation.png' | rev | url }}" alt="">
+<img src="{{ 'assets/images/header-service-navigation.png' | rev | url }}" alt="MOJ header featuring the organisation name. The GOV.UK service navigation component includes the ‘Manage your HCF cases’ service name, with navigation links for Your cases, All cases, Search and Reporting.">
 
 Add your service name to the [GOV.UK service navigation component](https://design-system.service.gov.uk/components/service-navigation/). You can add it to the MOJ header if: 
 
@@ -66,31 +66,13 @@ Add your service name to the [GOV.UK service navigation component](https://desig
 
 Do not use the [primary navigation component](/components/primary-navigation/) to display the . It was archived in November 2026. 
 
-#### Adding only the service name to the MOJ header
+#### Adding the service name without the organisation name
 
-You could leave out the organisation name from your header if all of the following apply:
+You can add the service name to the MOJ header (without the organisation name) if all of the following apply:
 
 - it's an internal service
-- the service contains the name of the organisation -- like MOJ Forms
+- the service contains the name of the organisation -- for example MOJ Forms
 - you're confident that users will know that it's an MOJ service (or do not need to know)
-
-If you're not adding the organisation name to the header, you must add the service name.
-
-### What you cannot add
-
-Do not add the following to the header:
-
-- service navigation links 
-- the [search component](/components/search/)
-- the [GOV.UK language navigation component](https://design-system.service.gov.uk/components/language-navigation/) 
-
-There’s not enough space in the header to add the [search component](/components/search/), and doing this would make the use of both components inconsistent.  
-
-Use the [GOV.UK service navigation component](https://design-system.service.gov.uk/components/service-navigation) to:
-
-- let users navigate to different parts of your service
-- find useful links and tools
-- search your service
 
 #### User account area
 
@@ -115,6 +97,22 @@ You might prefer to:
 
 ### Using the header with the notification badge component
 
-<img src="{{ 'assets/images/header-with-notification-badge.png' | rev | url }}" alt="">
+<img src="{{ 'assets/images/header-with-notification-badge.png' | rev | url }}" alt="MOJ header for the ‘Manage data’ service, with navigation links for Data submissions, Reports and Your Account. A red notification badge displays the number 5 next to the Data submissions link.">
 
 You can view guidance on [using the header and notification badge components together](/components/notification-badge/). 
+
+### What you cannot add
+
+Do not add the following to the header:
+
+- service navigation links 
+- the [search component](/components/search/)
+- the [GOV.UK language navigation component](https://design-system.service.gov.uk/components/language-navigation/) 
+
+There’s not enough space in the header to add the [search component](/components/search/), and doing this would make the use of both components inconsistent.  
+
+Use the [GOV.UK service navigation component](https://design-system.service.gov.uk/components/service-navigation) to:
+
+- let users navigate to different parts of your service
+- find useful links and tools
+- search your service
