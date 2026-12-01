@@ -4,10 +4,10 @@
 | ----------------- | ------ | -------- | --------------------------------------------------------------------------------------------------------------- |
 | organisationLabel | object | No       | Organisation name and link. See [organisationLabel](#organisationlabel).                                       |
 | serviceLabel      | object | No       | Service name and link. See [serviceLabel](#servicelabel).                                                       |
-| tag               | object | No       | A [GOV.UK tag](https://design-system.service.gov.uk/components/tag/) to display next to the organisation and service names. See [tag](#tag).|
+| tag               | object | No       | A [GOV.UK tag component](https://design-system.service.gov.uk/components/tag/) to display next to the organisation and service names. See [tag](#tag).|
 | account           | object | No       | Account details and links. See [account](#account). Ignored if `slots.end` is provided.                                                           |
 | navigation        | object | No       | Navigation label and items. See [navigation](#navigation). Ignored if `account` or `slots.end` is provided.                                                    |
-| slots             | object | No       | Custom HTML for the end of the header. See [slots](#slots). If `slots.end` is provided, it is displayed instead of the account or navigation content.                                                    |
+| slots             | object | No       | Custom HTML for the end of the header. See [slots](#slots). If `slots.end` is provided, it's displayed instead of the account or navigation content.                                                    |
 | classes           | string | No       | Classes to add to the `header` element.                                                                         |
 | containerClasses  | string | No       | Classes to add to the inner header container.                                                                        |
 | attributes        | object | No       | HTML attributes (for example, data attributes) to add to the `header` element.                                 |
@@ -31,7 +31,7 @@
 | Name        | Type   | Required | Description                                                                                         |
 | ----------- | ------ | -------- | --------------------------------------------------------------------------------------------------- |
 | label       | string | Yes      | Accessible name for the account navigation. Rendered as the navigation's `aria-label`.             |
-| username    | string | No       | User name or email                                                                    |
+| username    | string | No       | Username or email                                                                    |
 | manageLink  | object | No       | Link to manage user details. See [account links](#account-links).                                  |
 | signOutLink | object | No       | Sign-out link. See [account links](#account-links).                                                 |
 | classes     | string | No       | Classes to add to the account navigation.                                                          |
