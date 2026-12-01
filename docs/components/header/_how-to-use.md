@@ -1,7 +1,7 @@
 ---
 title: How to use
 order: 20
-tags: 'header'
+tags: moj-header
 permalink: false
 eleventyComputed:
   override:eleventyNavigation: false
@@ -21,9 +21,7 @@ You can view [guidance on choosing a header](/components/header/#overview-tab).
 
 ### Header contents 
 
-Screenshot of anatomical diagram
-
-Alt text: Black MOJ header with five numbered annotations from left to right identifying: 1. organisation crest, 2. organisation name, 3. service name, 4. status tag and 5. available space on the right-hand side of the header.
+<img src="{{ 'assets/images/header-anatomy.png' | rev | url }}" alt="Black MOJ header with five numbered annotations from left to right identifying: 1. organisation crest, 2. organisation name, 3. service name, 4. status tag and 5. available space on the right-hand side of the header.">
 
 The MOJ header must contain the:
 - crest (1)
@@ -59,7 +57,7 @@ You can make the organisation name a link too, but you do not need to. Avoid hav
 
 #### Example of the service name in the service navigation component
 
-Add screenshot example 
+<img src="{{ 'assets/images/header-service-navigation.png' | rev | url }}" alt="">
 
 Add your service name to the [GOV.UK service navigation component](https://design-system.service.gov.uk/components/service-navigation/). You can add it to the MOJ header if: 
 
@@ -117,6 +115,6 @@ You might prefer to:
 
 ### Using the header with the notification badge component
 
-Example screenshot
+<img src="{{ 'assets/images/header-with-notification-badge.png' | rev | url }}" alt="">
 
 You can view guidance on [using the header and notification badge components together](/components/notification-badge/). 
