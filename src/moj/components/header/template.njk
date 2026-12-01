@@ -2,43 +2,45 @@
 {% from "govuk/components/tag/macro.njk" import govukTag %}
 {% from "./_mojLogo.njk" import mojLogo %}
 
-{% set classNames = "moj-header " %}
-{% set containerClassNames = "moj-header__container " %}
 {% set hasAccount = (params.account.username or params.account.signOutLink) %}
 {% set hasNavigation = params.navigation.items | length %}
+{% set classNames = "moj-header " %}
+{% set containerClassNames = "moj-header__container " %}
 
 {%- if params.classes %}
-  {% set classNames = classNames + " " + params.classes %}
+  {% set classNames = classNames + params.classes %}
 {% endif %}
+
 {% if hasAccount %}
-  {% set classNames = classNames + " moj-header--with-account" %}
+  {% set classNames = classNames + "moj-header--with-account " %}
 {% elseif hasNavigation %}
-  {% set classNames = classNames + " moj-header--with-navigation" %}
+  {% set classNames = classNames + "moj-header--with-navigation " %}
 {% endif %}
+
 {%- if params.containerClasses %}
-  {% set containerClassNames = containerClassNames + " " + params.containerClasses %}
+  {% set containerClassNames = containerClassNames + params.containerClasses %}
 {% endif %}
 
 {% macro _organisationLabel(params) %}
-    {% if params.href -%}
+  {% if params.text and params.href -%}
       <a class="moj-header__organisation-name moj-header__link" {% if params.href %} href="{{ params.href | default("/", true) }}" {% endif %}>
-        {{- params.html | safe if params.html else params.text -}}
+        {{- params.text -}}
       </a>
-    {% else -%}
+    {% elseif params.text -%}
       <span class="moj-header__organisation-name">
-        {{- params.html | safe if params.html else params.text -}}
+        {{- params.text -}}
       </span>
     {% endif -%}
 {% endmacro %}
 
 {% macro _serviceLabel(params) %}
-    {% if params.href -%}
+    {% if params.text and params.href -%}
       <a class="moj-header__service-name moj-header__link" {% if params.href %} href="{{ params.href | default("/", true) }}" {% endif %}>
-        {{- params.html | safe if params.html else params.text -}}
+        {{- params.text -}}
       </a>
-    {% else -%}
+    {% elseif params.text -%}
       <span class="moj-header__service-name">
-        {{- params.html | safe if params.html else params.text -}}
+        {{- params.text -}}
       </span>
     {% endif -%}
 {% endmacro %}
@@ -49,15 +51,15 @@
       <ul class="moj-header__list moj-header__account-list">
         {% if params.username and params.manageLink.href %}
           <li class="moj-header__list-item moj-header__account-list-item">
-              <a class="moj-header__link " href="{{ params.manageLink.href | default('#', true)}}">
-                {{- params.manageLink.html | safe if params.manageLink.html else params.manageLink.text | default('Manage your details') -}}
+              <a class="moj-header__link " href="{{ params.manageLink.href | default('#', true)}}" {{ govukAttributes(params.manageLink.attributes) }}>
+                {{- params.manageLink.text | default('Manage your details') -}}
                 </a>
           </li>
         {% endif %}
         {% if params.signOutLink.href %}
             <li class="moj-header__list-item moj-header__account-list-item">
-              <a class="moj-header__link" href="{{ params.signOutLink.href | default('#', true) }}">
-                {{- params.signOutLink.html | safe if params.signOutLink.html else params.signOutLink.text | default('Sign out') -}}
+              <a class="moj-header__link" href="{{ params.signOutLink.href | default('#', true) }}" {{ govukAttributes(params.signOutLink.attributes) }}>
+                {{- params.signOutLink.text | default('Sign out') -}}
               </a>
             </li>
         {% endif %}
@@ -88,7 +90,7 @@
 <header class="moj-header {{ classNames }}" role="banner" {{ govukAttributes(params.attributes) }} data-module="moj-header">
   <div class="moj-header__container {{ containerClassNames }}">
     <div class="moj-header__identity js-moj-header__wrap-reference">
-      {{ mojLogo({ type: params.logoType, classes: "moj-header__logo"}) }}
+      {{ mojLogo({ classes: "moj-header__logo"}) }}
       {{ _organisationLabel(params.organisationLabel) if (params.organisationLabel) }}
       {{ _serviceLabel(params.serviceLabel) if (params.serviceLabel) }}
       {% if params.tag %}
