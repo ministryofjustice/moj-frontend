@@ -1,0 +1,29 @@
+---
+layout: layouts/example.njk
+title: Header (example)
+---
+
+{%- from "moj/components/header/macro.njk" import mojHeader -%}
+
+{{ mojHeader({
+  organisationLabel: {
+    text: "Ministry of Justice",
+    href: "#"
+  },
+  serviceLabel: {
+    text: "Service name",
+    href: "#"
+  },
+  account: {
+    label: "Account navigation",
+    username: "A.Name",
+    manageLink: {
+      text: "Manage your details",
+      href: "#"
+    },
+    signOutLink: {
+      text: "Sign out",
+      href: "#"
+    }
+ }
+}) }}
