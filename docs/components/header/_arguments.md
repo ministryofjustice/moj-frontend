@@ -24,7 +24,7 @@
 | Name | Type   | Required | Description                                                                  |
 | ---- | ------ | -------- | ---------------------------------------------------------------------------- |
 | text | string | Yes      | Text for the service name.                   |
-| href | string | No       | URL to link the service name to. If omitted, the name is displayed as text. |
+| href | string | No       | URL to link the service name to. Defaults to "/". |
 
 ### account
 
