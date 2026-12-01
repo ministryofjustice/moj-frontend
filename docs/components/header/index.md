@@ -1,8 +1,8 @@
 ---
-title: Header
+title: MOJ header
 tabs: true
-tabCollection: header
+tabCollection: MOJ header
 status: Official
-statusDate: November 2026
-excerpt: "The header component is at the top of every page, and tells users that they're using an MOJ service."
+statusDate: December 2026
+lede: "The MOJ header component is at the top of every page, and tells users that they're using an MOJ service."
 ---
