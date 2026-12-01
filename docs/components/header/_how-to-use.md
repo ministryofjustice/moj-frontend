@@ -9,21 +9,35 @@ eleventyComputed:
 
 ## How to use
 
-Add the header to the top of each page in your service. 
+Add the MOJ header component to the top of every page in your service. 
 
-You can view [guidance on choosing a header](/components/header/#overview-tab).
-
-The header component has 3 layouts. These enable you to add items to your header whilst keeping good spacing. The layouts are: 
+You can add the following to it: 
 
 - 'custom' links
 - 'accounts area' links
 - 'flexible (or mixed)' links
 
+You can view [guidance on choosing a header](/components/header/#overview-tab).
+
 ### Header contents 
 
-Screenshot example 
+Screenshot of anatomical diagram
 
-The header must contain the crest. You also need to add the organisation name, service name (or both). 
+Alt text: Black MOJ header with five numbered annotations from left to right identifying: 1. organisation crest, 2. organisation name, 3. service name, 4. status tag and 5. available space on the right-hand side of the header.
+
+The MOJ header must contain the:
+- crest (1)
+- the organisation name (2), service name (3), or both 
+
+You can also add:
+
+- the [GOV.UK tag component](https://design-system.service.gov.uk/components/tag/) (4), for example, to show a 'DEV' environment label (use this sparingly and not for a product phase such as Beta)
+- a user account area (5), for example, showing a username and sign-out link
+- other global links to organisation or platform-wide destinations, for example, to support or feedback
+
+You can use the HTML slot to add other items to the right of the header. 
+
+Keep global links in line (rather than stacked). 
 
 #### Crest
 
@@ -33,9 +47,13 @@ You can read [branding guidance on the Royal Coat of Arms](https://www.communica
 
 #### Organisation or service name
 
-Add your organisation name, service name, or both. These go on the left hand side of the header. Only the name next to the crest is bolded. 
+Add your organisation name, service name, or both. These go in the left hand side of the MOJ header. Only the name next to the crest is bolded.
 
-By default, the service name links to the top level of your service’s domain (or `/`). You can customise the link to point to another destination if that makes more sense for your service.  
+You can make the organisation and service name smaller in Figma by selecting 'compact'. This may be helpful if you have a lot of items in the header.
+
+['MOJ' is the correct style for 'Ministry of Justice'](/content-standards/style-guide/#:~:text=people%20on%20probation.-,MOJ,-Use%20MOJ%20for), rather than MoJ. 
+
+By default, the service name links to the top level of your service’s domain (or `/`). You can change the link to point to another destination if that makes more sense for your service.  
 
 You can make the organisation name a link too, but you do not need to. Avoid having the service and organisation name linking to the same destination, for accessibility and usability reasons. Do user research if you're not sure. 
 
@@ -43,14 +61,14 @@ You can make the organisation name a link too, but you do not need to. Avoid hav
 
 Add screenshot example 
 
-Add your service name to the [GOV.UK service navigation component](https://design-system.service.gov.uk/components/service-navigation/) unless any of the following apply:
+Add your service name to the [GOV.UK service navigation component](https://design-system.service.gov.uk/components/service-navigation/). You can add it to the MOJ header if: 
 
-- there's no room
-- there's no organisation name in the header (and therefore the area in the header next to the crest would be blank)
+- there's no room in the GOV.UK service navigation component
+- you're not adding the organisation name to the header (and therefore the area in the header next to the crest would be blank)
 
-Do not use the [primary navigation component](/components/primary-navigation/). It was archived in November 2026. 
+Do not use the [primary navigation component](/components/primary-navigation/) to display the . It was archived in November 2026. 
 
-#### Adding only the service name only in the header
+#### Adding only the service name to the MOJ header
 
 You could leave out the organisation name from your header if all of the following apply:
 
@@ -58,27 +76,23 @@ You could leave out the organisation name from your header if all of the followi
 - the service contains the name of the organisation -- like MOJ Forms
 - you're confident that users will know that it's an MOJ service (or do not need to know)
 
-To do this you must add the service name to the header. 
+If you're not adding the organisation name to the header, you must add the service name.
 
-### What you can and cannot add
-
-You can also add:
-
-- a user account area, for example, showing a username and sign out link
-- other global links to organisation or platform-wide destinations, for example, to support or feedback
-- the [GOV.UK tag component](https://design-system.service.gov.uk/components/tag/), for example, to show a 'DEV' environment label (use this sparingly and not for a product phase such as Beta)
-
-Keep global links in line (rather than stacked). 
+### What you cannot add
 
 Do not add the following to the header:
 
-- navigation links 
+- service navigation links 
 - the [search component](/components/search/)
 - the [GOV.UK language navigation component](https://design-system.service.gov.uk/components/language-navigation/) 
 
-Use the [GOV.UK service navigation component](https://design-system.service.gov.uk/components/service-navigation) to let users navigate to different parts of your service, and find useful links and tools.
+There’s not enough space in the header to add the [search component](/components/search/), and doing this would make the use of both components inconsistent.  
 
-There’s not enough space in the header to add the [search component](/components/search/), and doing this would make the use of both components inconsistent.
+Use the [GOV.UK service navigation component](https://design-system.service.gov.uk/components/service-navigation) to:
+
+- let users navigate to different parts of your service
+- find useful links and tools
+- search your service
 
 #### User account area
 
@@ -94,11 +108,12 @@ If you add 3 items (including 2 links) to the user account area, it's best to st
 
 Screenshot example
 
-If your service displays email addresses in the header (or if you expect long user names) you may end up with a crowded header. To fix this, you could explore:
+If your service displays email addresses in the header (or if you expect long user names) you may end up with a crowded header. The component has a maximum width for the username, and usernames than that will be cut off.
 
-- removing the domain from the email address, for example, displaying alexander.watkins3 for alexander.watkins3@justice.gov.uk
-- removing the username (but not if users are sharing devices, for example, in a workplace)
-- setting a maximum width for the username (and cutting off usernames that are longer than that)
+You might prefer to:
+
+- remove the domain from the email address, for example, displaying 'alexander.watkins3' for 'alexander.watkins3@justice.gov.uk'
+- remove the username (but not if users are sharing devices, for example, in a workplace)
 
 ### Using the header with the notification badge component
 
