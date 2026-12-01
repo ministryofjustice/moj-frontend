@@ -65,7 +65,7 @@ test.describe('header accessibility', () => {
 
       for (const example of [
         'default',
-        'unlinked labels with escaped text',
+        'labels without href with escaped text',
         'with tag',
         'responsive account',
         'account with custom options',

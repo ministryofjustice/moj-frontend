@@ -34,14 +34,10 @@
 {% endmacro %}
 
 {% macro _serviceLabel(params) %}
-    {% if params.text and params.href -%}
-      <a class="moj-header__service-name moj-header__link" {% if params.href %} href="{{ params.href | default("/", true) }}" {% endif %}>
+    {% if params.text -%}
+      <a class="moj-header__service-name moj-header__link" href="{{ params.href | default("/", true) }}">
         {{- params.text -}}
       </a>
-    {% elseif params.text -%}
-      <span class="moj-header__service-name">
-        {{- params.text -}}
-      </span>
     {% endif -%}
 {% endmacro %}
 

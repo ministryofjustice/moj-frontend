@@ -21,6 +21,15 @@ examples:
       serviceLabel:
         text: Service name
 
+  - name: labels with empty href
+    options:
+      organisationLabel:
+        text: Ministry of Justice
+        href: ''
+      serviceLabel:
+        text: Service name
+        href: ''
+
   - name: labels without text
     options:
       organisationLabel:
@@ -28,7 +37,7 @@ examples:
       serviceLabel:
         href: /service
 
-  - name: unlinked labels with escaped text
+  - name: labels without href with escaped text
     options:
       organisationLabel:
         text: <strong>Ministry of Justice</strong>
