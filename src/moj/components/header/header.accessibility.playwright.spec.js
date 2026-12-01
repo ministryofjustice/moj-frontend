@@ -65,10 +65,10 @@ test.describe('header accessibility', () => {
 
       for (const example of [
         'default',
-        'labels with html',
-        'crown logo',
+        'unlinked labels with escaped text',
         'with tag',
         'responsive account',
+        'account with custom options',
         'with navigation',
         'with end slot'
       ]) {
