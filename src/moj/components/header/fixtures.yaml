@@ -21,23 +21,19 @@ examples:
       serviceLabel:
         text: Service name
 
-  - name: labels with html
+  - name: labels without text
     options:
       organisationLabel:
-        text: Ignored organisation
-        html: <strong>Ministry of Justice</strong>
         href: /organisation
       serviceLabel:
-        text: Ignored service
-        html: <strong>Service name</strong>
         href: /service
 
-  - name: unlinked labels with html
+  - name: unlinked labels with escaped text
     options:
       organisationLabel:
-        html: <strong>Ministry of Justice</strong>
+        text: <strong>Ministry of Justice</strong>
       serviceLabel:
-        html: <strong>Service name</strong>
+        text: <strong>Service name</strong>
 
   - name: labels with escaped text
     options:
@@ -46,14 +42,6 @@ examples:
         href: /organisation
       serviceLabel:
         text: <strong>Service name</strong>
-
-  - name: crown logo
-    options:
-      logoType: crown
-
-  - name: crest logo
-    options:
-      logoType: crest
 
   - name: with classes and attributes
     options:
@@ -80,6 +68,7 @@ examples:
   - name: with account
     options:
       account:
+        label: Account navigation
         username: A.Name
         manageLink:
           href: /account
@@ -97,31 +86,36 @@ examples:
         manageLink:
           text: Update your account
           href: /account
+          attributes:
+            data-custom: manage-link-value
         signOutLink:
           text: Log out
           href: /sign-out
+          attributes:
+            data-custom: sign-out-link-value
 
-  - name: account with html
+  - name: account with escaped text
     options:
       account:
+        label: Account navigation
         username: <strong>A.Name</strong>
         manageLink:
-          text: Ignored manage link
-          html: <strong>Update your account</strong>
+          text: <strong>Update your account</strong>
           href: /account
         signOutLink:
-          text: Ignored sign-out link
-          html: <strong>Log out</strong>
+          text: <strong>Log out</strong>
           href: /sign-out
 
   - name: account with username only
     options:
       account:
+        label: Account navigation
         username: A.Name
 
   - name: account with sign-out only
     options:
       account:
+        label: Account navigation
         manageLink:
           href: /account
         signOutLink:
@@ -130,6 +124,7 @@ examples:
   - name: account links without href
     options:
       account:
+        label: Account navigation
         username: A.Name
         manageLink:
           text: Update your account
@@ -154,9 +149,10 @@ examples:
             active: false
           - text: Signed in as A.Name
 
-  - name: navigation without label
+  - name: navigation without active item
     options:
       navigation:
+        label: Service navigation
         items:
           - text: Cases
             href: /cases
@@ -164,6 +160,7 @@ examples:
   - name: navigation with html
     options:
       navigation:
+        label: Service navigation
         items:
           - text: Ignored link
             html: <strong>Cases</strong>
@@ -174,6 +171,7 @@ examples:
   - name: navigation with escaped text
     options:
       navigation:
+        label: Service navigation
         items:
           - text: <strong>Cases</strong>
             href: /cases
@@ -182,13 +180,16 @@ examples:
   - name: empty navigation
     options:
       navigation:
+        label: Service navigation
         items: []
 
   - name: account before navigation
     options:
       account:
+        label: Account navigation
         username: A.Name
       navigation:
+        label: Service navigation
         items:
           - text: Cases
             href: /cases
@@ -196,9 +197,11 @@ examples:
   - name: navigation with incomplete account
     options:
       account:
+        label: Account navigation
         manageLink:
           href: /account
       navigation:
+        label: Service navigation
         items:
           - text: Cases
             href: /cases
@@ -208,10 +211,12 @@ examples:
       organisationLabel:
         text: Ministry of Justice
       slots:
-        end: <a class="custom-content" href="/language" lang="cy">Cymraeg</a>
+        end: <a class="moj-header__link custom-content" href="/language" lang="cy">Cymraeg</a>
       account:
+        label: Account navigation
         username: A.Name
       navigation:
+        label: Service navigation
         items:
           - text: Cases
             href: /cases
@@ -221,6 +226,7 @@ examples:
       slots:
         end: ''
       account:
+        label: Account navigation
         username: A.Name
 
   - name: responsive account
@@ -230,6 +236,7 @@ examples:
       serviceLabel:
         text: Service name
       account:
+        label: Account navigation
         username: A.Name
         manageLink:
           href: /account
