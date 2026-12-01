@@ -74,19 +74,41 @@ describe('header', () => {
       expect($component.querySelector('.moj-header__logo')).toBeInTheDocument()
     })
 
-    test.each([
-      ['organisation only', 'organisation', 'service', 'Ministry of Justice'],
-      ['service only', 'service', 'organisation', 'Service name']
-    ])('supports %s without a link', (fixture, label, omittedLabel, text) => {
-      const $component = renderExample(fixture)
+    test('renders the organisation without a link when its URL is omitted', () => {
+      const $component = renderExample('organisation only')
 
       expect(
-        $component.querySelector(`span.moj-header__${label}-name`)
-      ).toHaveTextContent(text)
+        $component.querySelector('span.moj-header__organisation-name')
+      ).toHaveTextContent('Ministry of Justice')
       expect(
-        $component.querySelector(`.moj-header__${omittedLabel}-name`)
+        $component.querySelector('.moj-header__service-name')
       ).not.toBeInTheDocument()
       expect(queryByRole($component, 'link')).not.toBeInTheDocument()
+    })
+
+    test('links the service to the home page when its URL is omitted', () => {
+      const $component = renderExample('service only')
+
+      expect(
+        getByRole($component, 'link', { name: 'Service name' })
+      ).toHaveAttribute('href', '/')
+      expect(
+        $component.querySelector('.moj-header__organisation-name')
+      ).not.toBeInTheDocument()
+    })
+
+    test('uses the respective label defaults when URLs are empty', () => {
+      const $component = renderExample('labels with empty href')
+
+      expect(
+        $component.querySelector('span.moj-header__organisation-name')
+      ).toHaveTextContent('Ministry of Justice')
+      expect(
+        queryByRole($component, 'link', { name: 'Ministry of Justice' })
+      ).not.toBeInTheDocument()
+      expect(
+        getByRole($component, 'link', { name: 'Service name' })
+      ).toHaveAttribute('href', '/')
     })
 
     test('omits labels with a URL but no text', () => {
@@ -103,7 +125,7 @@ describe('header', () => {
 
     test.each([
       'labels with escaped text',
-      'unlinked labels with escaped text'
+      'labels without href with escaped text'
     ])('escapes text in %s', (fixture) => {
       const $component = renderExample(fixture)
 
