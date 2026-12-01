@@ -1,7 +1,7 @@
 ---
 title: Primary navigation
 status: Archived
-statusDate: November 2026
+statusDate: December 2026
 ---
 
 {% banner "This component is archived" %}

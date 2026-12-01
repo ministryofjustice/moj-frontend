@@ -32,7 +32,7 @@ The user selects 3 and then 'Mark selected as read'.
 
 The number has changed because the page loaded. It’s not 'dynamic'.
 
-#### The notification badge in other components
+### Using the notification badge in other components
 
 The notification badge component can be used with other components on the MOJ and GOV.UK Design Systems. 
 
@@ -48,10 +48,10 @@ The notification badge component can be used with other components on the MOJ an
 
 {% example template="examples/sub-nav", colocated=true, height=590 %}
 
-### GOV.UK tabs component
+#### GOV.UK tabs component
 
 {% example template="examples/tabs", colocated=true, height=590 %}
 
-### MOJ header component
+#### MOJ header component
 
 {% example template="examples/header", colocated=true, height=590 %}
