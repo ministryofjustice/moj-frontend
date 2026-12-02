@@ -15,7 +15,7 @@ You can view [guidance on choosing a header](/components/header/#overview-tab).
 
 ### Header contents 
 
-<img src="{{ 'assets/images/header-anatomy.png' | rev | url }}" alt="Black MOJ header with five numbered annotations from left to right identifying: 1. organisation crest, 2. organisation name, 3. service name, 4. status tag and 5. available space on the right-hand side of the header.">
+<p><img src="{{ 'assets/images/header-anatomy.png' | rev | url }}" alt="Black MOJ header with five numbered annotations from left to right identifying: 1. organisation crest, 2. organisation name, 3. service name, 4. status tag and 5. available space on the right-hand side of the header."></p>
 
 The MOJ header must contain the:
 - crest (1)
@@ -57,7 +57,7 @@ You can make the organisation name a link too, but you do not need to. Avoid hav
 
 #### Example of the service name in the service navigation component
 
-<img src="{{ 'assets/images/header-service-navigation.png' | rev | url }}" alt="MOJ header featuring the organisation name. The GOV.UK service navigation component includes the ‘Manage your HCF cases’ service name, with navigation links for Your cases, All cases, Search and Reporting.">
+<p><img src="{{ 'assets/images/header-service-navigation.png' | rev | url }}" alt="MOJ header featuring the organisation name. The GOV.UK service navigation component includes the ‘Manage your HCF cases’ service name, with navigation links for Your cases, All cases, Search and Reporting."></p>
 
 Add your service name to the [GOV.UK service navigation component](https://design-system.service.gov.uk/components/service-navigation/). You can add it to the MOJ header instead if: 
 
@@ -97,7 +97,7 @@ You might prefer to:
 
 ### Using the header with the notification badge component
 
-<img src="{{ 'assets/images/header-with-notification-badge.png' | rev | url }}" alt="MOJ header for the ‘Manage data’ service, with navigation links for Data submissions, Reports and Your Account. A red notification badge displays the number 5 next to the Data submissions link.">
+<p><img src="{{ 'assets/images/header-with-notification-badge.png' | rev | url }}" alt="MOJ header for the ‘Manage data’ service, with navigation links for Data submissions, Reports and Your Account. A red notification badge displays the number 5 next to the Data submissions link."></p>
 
 You can view guidance on [using the header and notification badge components together](/components/notification-badge/). 
 
