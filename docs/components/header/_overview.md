@@ -13,9 +13,7 @@ eleventyComputed:
 
 ## Overview
 
-The MOJ header component tells users that they're using an MOJ service. It brings consistency and maintains user trust. 
-
-Add it to the top of every page in your service.    
+The MOJ header component tells users that they're using an MOJ service. It brings consistency and maintains user trust. Add it to the top of every page in your service.    
 
 View [guidance on how to use the MOJ header](/components/header/#how-to-use-tab).
 
