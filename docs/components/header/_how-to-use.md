@@ -84,9 +84,11 @@ You can make your own user account area in the header. This could include a:
 
 If you add 3 items (including 2 links) to the user account area, it's best to stack the items. This will help with spacing. 
 
+<p><img src="{{ 'assets/images/header-user-account.png' | rev | url }}" alt=""></p>
+
 #### Example of a stacked user account area
 
-Screenshot example
+<p><img src="{{ 'assets/images/header-user-account-stacked.png' | rev | url }}" alt=""></p>
 
 If your service displays email addresses in the header (or if you expect long user names) you may end up with a crowded header. The component has a maximum width for the username -- usernames longer than that will be cut off.
 
