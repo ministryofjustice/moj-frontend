@@ -61,7 +61,7 @@
 | href       | string  | No       | URL for the navigation link. If omitted, the item is displayed as text.                                                            |
 | text       | string  | Yes      | If `html` is set, this is not required. Text to use within the navigation item. If `html` is provided, the `text`option will be ignored.                                                             |
 | html       | string  | Yes      | If `text` is set, this is not required. HTML to use within the navigation item. If `html` is provided, the `text`option will be ignored.                                              |
-| active     | boolean | No       | Whether the navigation item is the current page. If `true`, it is marked with `aria-current="page"`.                              |
+| active     | boolean | No       | Whether the navigation item is the current page. If `true`, it is marked with `aria-current=page`.                              |
 | attributes | object  | No       | HTML attributes (for example, data attributes) to add to the navigation link.                                                     |
 
 ### slots
