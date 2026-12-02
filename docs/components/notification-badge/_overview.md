@@ -26,6 +26,8 @@ This component is best used in a navigation link but may be OK in some other par
 
 #### An example of the notification badge showing 3 case updates in the [GOV.UK service navigation component](https://design-system.service.gov.uk/components/service-navigation/):
 
+<p><img src="{{ 'assets/images/notification-badge-cases.png' | rev | url }}" alt="A red notification badge sits next to the active 'Cases' link in the service navigation. A white number 3 sits inside the round badge. The page shows a table of cases. The first 3 rows have a status of 'To be reviewed'."></p>
+
 ### When not to use
 
 Research will help you work out when the notification badge should be used.
