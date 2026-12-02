@@ -1,5 +1,5 @@
 ---
-title: MOJ Header
+title: MOJ header
 tabs: true
 tabCollection: moj-header
 status: Official

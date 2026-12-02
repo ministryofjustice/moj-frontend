@@ -27,15 +27,9 @@ You can also add:
 - a user account area (5), for example, showing a username and sign-out link
 - other global links to organisation or platform-wide destinations, for example, to support or feedback
 
-In Figma, the 3 options for the right of the header are called:
+In Figma, you can select 'custom', 'accounts area', or 'flexible (or mixed)' links. 
 
-- 'custom' links
-- 'accounts area' links
-- 'flexible (or mixed)' links
-
-You can use the component's HTML slot to add other items to the right of the header. 
-
-Keep global links in line (rather than stacked). 
+You can use the component's HTML slot to add other items to the right of the MOJ header. 
 
 #### Crest
 
@@ -76,19 +70,11 @@ You can add the service name to the MOJ header (without the organisation name) i
 
 #### User account area
 
-You can make your own user account area in the header. This could include a:
+You can make your own user account area in the MOJ header. This could include a:
 
 - username -- which could be an email address
 - link to a page for the user to manage their details 
 - sign-out link
-
-If you add 3 items (including 2 links) to the user account area, it's best to stack the items. This will help with spacing. 
-
-<p><img src="{{ 'assets/images/header-user-account.png' | rev | url }}" alt=""></p>
-
-#### Example of a stacked user account area
-
-<p><img src="{{ 'assets/images/header-user-account-stacked.png' | rev | url }}" alt=""></p>
 
 If your service displays email addresses in the header (or if you expect long user names) you may end up with a crowded header. The component has a maximum width for the username -- usernames longer than that will be cut off.
 
@@ -97,21 +83,33 @@ You might prefer to:
 - remove the domain from the email address, for example, displaying 'alexander.watkins3' for 'alexander.watkins3@justice.gov.uk'
 - remove the username (but not if users are sharing devices, for example, in a workplace)
 
-### Using the header with the notification badge component
+#### Example of the MOJ header with service-level links
+
+Keep global links in line (rather than stacked). 
+
+<p><img src="{{ 'assets/images/header-user-account.png' | rev | url }}" alt=""></p>
+
+#### Example of a stacked user account area
+
+If you add 3 items (including 2 links) to the user account area, it's best to stack the items. This will help with spacing. 
+
+<p><img src="{{ 'assets/images/header-user-account-stacked.png' | rev | url }}" alt=""></p>
+
+### Using the MOJ header with the notification badge component
 
 <p><img src="{{ 'assets/images/header-with-notification-badge.png' | rev | url }}" alt="MOJ header for the ‘Manage data’ service, with navigation links for Data submissions, Reports and Your Account. A red notification badge displays the number 5 next to the Data submissions link."></p>
 
-You can view guidance on [using the header and notification badge components together](/components/notification-badge/). 
+You can view [guidance on using the MOJ header and notification badge components together](/components/notification-badge/). 
 
 ### What you cannot add
 
-Do not add the following to the header:
+Do not add the following to the MOJ header:
 
 - service navigation links (global links are OK)
 - the [search component](/components/search/)
 - the [GOV.UK language navigation component](https://design-system.service.gov.uk/components/language-navigation/) 
 
-There’s not enough space in the header to add the [search component](/components/search/), and doing this would make the use of both components inconsistent.  
+There’s not enough space in the MOJ header to add the [search component](/components/search/), and doing this would make the use of both components inconsistent.  
 
 You could use the [GOV.UK service navigation component](https://design-system.service.gov.uk/components/service-navigation) to allow users to:
 
