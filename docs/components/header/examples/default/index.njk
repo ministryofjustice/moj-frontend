@@ -18,4 +18,60 @@ redirect_from:
     href: "#"
   }
 }) }}
+<br />
+<!-- Header with navigation -->
+<br />
+{{ mojHeader({
+  organisationLabel: {
+    text: "Ministry of Justice",
+    href: "#"
+  },
+  serviceLabel: {
+    text: "Service name",
+    href: "#"
+  },
+  navigation: {
+    label: "Navigation",
+    items: [{
+      text: "Nav item 1",
+      href: "#",
+      active: true
+    }, {
+      text: "Nav item 2",
+      href: "#"
+    },
+    {
+      text: "Nav item 3",
+      href: "#"
+    }, {
+      text: "Nav item 4",
+      href: "#"
+    }]
+  }
+}) }}
+<br />
+<!-- Header with account -->
+<br />
+{{ mojHeader({
+  organisationLabel: {
+    text: "Ministry of Justice",
+    href: "#"
+  },
+  serviceLabel: {
+    text: "Service name",
+    href: "#"
+  },
+  account: {
+    label: "Account navigation",
+    username: "A.Name",
+    manageLink: {
+      text: "Manage your details",
+      href: "#"
+    },
+    signOutLink: {
+      text: "Sign out",
+      href: "#"
+    }
+ }
+}) }}
 
