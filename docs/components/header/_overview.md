@@ -7,8 +7,6 @@ eleventyComputed:
   override:eleventyNavigation: false
 ---
 
-{% from "govuk/components/table/macro.njk" import govukTable %}
-
 {% example template="examples/default", colocated=true, height=81 %}
 
 ## Overview
