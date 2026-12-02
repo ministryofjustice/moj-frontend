@@ -6,7 +6,7 @@ const { fileURLToPath } = require('url')
 const postcss = require('postcss')
 const postcssrc = require('postcss-load-config')
 const scss = require('postcss-scss')
-const { compileAsync } = require('sass-embedded')
+const { compileAsync, NodePackageImporter } = require('sass-embedded')
 
 /**
  * Compile Sass task
@@ -50,6 +50,7 @@ function compileStyles(assetPath, { srcPath, destPath, output = {} }) {
     if (options.to.endsWith('.css')) {
       ;({ css, sourceMap: map } = await compileAsync(options.from, {
         loadPaths: ['node_modules'],
+        importers: [new NodePackageImporter()],
         quietDeps: true,
         sourceMap: true,
         sourceMapIncludeSources: true

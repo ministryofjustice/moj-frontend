@@ -51,10 +51,17 @@ To load all the Sass rules from both MOJ Frontend and GOV.UK Frontend, add the f
 @forward "@ministryofjustice/frontend/moj/all";
 ```
 
-You must add `node_modules` to your Sass load paths, by either:
+MOJ Frontend requires Dart Sass 1.71.0 or later with the Node.js package importer enabled, because its Sass files use `pkg:` URLs internally. You can enable it by either:
+
+- calling the Sass compiler from the command line with the `--pkg-importer=node` flag
+- using the JavaScript API with `importers: [new sass.NodePackageImporter()]` in the `options` object
+
+You can keep using the import paths shown above. To resolve them, add `node_modules` to your Sass load paths, by either:
 
 - calling the Sass compiler from the command line with the `--load-path node_modules` flag
 - using the JavaScript API with `loadPaths: ['node_modules']` in the `options` object
+
+Load paths alone do not enable `pkg:` URLs. See the [Sass package importer documentation](https://sass-lang.com/documentation/js-api/classes/nodepackageimporter/) for details.
 
 For more details, view guidance on [simplifying Sass load paths](#simplify-sass-load-paths) and [silencing deprecation warnings from dependencies](#silence-deprecation-warnings-from-dependencies-in-dart-sass).
 
@@ -85,7 +92,10 @@ You can then load stylesheets without using `node_modules/@ministryofjustice/fro
 For example, using the Sass compiler:
 
 ```js
-compile('src/stylesheets/application.scss', {
+const sass = require('sass-embedded')
+
+sass.compile('src/stylesheets/application.scss', {
+  importers: [new sass.NodePackageImporter()],
   loadPaths: [
     '.',
     'node_modules',
