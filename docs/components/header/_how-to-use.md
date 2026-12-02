@@ -59,7 +59,7 @@ You can make the organisation name a link too, but you do not need to. Avoid hav
 
 <img src="{{ 'assets/images/header-service-navigation.png' | rev | url }}" alt="MOJ header featuring the organisation name. The GOV.UK service navigation component includes the ‘Manage your HCF cases’ service name, with navigation links for Your cases, All cases, Search and Reporting.">
 
-Add your service name to the [GOV.UK service navigation component](https://design-system.service.gov.uk/components/service-navigation/). You can add it to the MOJ header if: 
+Add your service name to the [GOV.UK service navigation component](https://design-system.service.gov.uk/components/service-navigation/). You can add it to the MOJ header instead if: 
 
 - there's no room in the GOV.UK service navigation component
 - you're not adding the organisation name to the header (and therefore the area in the header next to the crest would be blank)
@@ -88,7 +88,7 @@ If you add 3 items (including 2 links) to the user account area, it's best to st
 
 Screenshot example
 
-If your service displays email addresses in the header (or if you expect long user names) you may end up with a crowded header. The component has a maximum width for the username, and usernames than that will be cut off.
+If your service displays email addresses in the header (or if you expect long user names) you may end up with a crowded header. The component has a maximum width for the username -- usernames longer than that will be cut off.
 
 You might prefer to:
 
@@ -105,14 +105,14 @@ You can view guidance on [using the header and notification badge components tog
 
 Do not add the following to the header:
 
-- service navigation links 
+- service navigation links (global links are OK)
 - the [search component](/components/search/)
 - the [GOV.UK language navigation component](https://design-system.service.gov.uk/components/language-navigation/) 
 
 There’s not enough space in the header to add the [search component](/components/search/), and doing this would make the use of both components inconsistent.  
 
-Use the [GOV.UK service navigation component](https://design-system.service.gov.uk/components/service-navigation) to:
+You could use the [GOV.UK service navigation component](https://design-system.service.gov.uk/components/service-navigation) to allow users to:
 
-- let users navigate to different parts of your service
+- navigate to different parts of your service
 - find useful links and tools
 - search your service
