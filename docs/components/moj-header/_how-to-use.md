@@ -24,12 +24,11 @@ The MOJ header must contain the:
 You can also add:
 
 - the [GOV.UK tag component](https://design-system.service.gov.uk/components/tag/) (4), for example, to show a 'DEV' environment label (use this sparingly and not for a product phase such as Beta)
-- a user account area (5), for example, showing a username and sign-out link
-- other global links to organisation or platform-wide destinations, for example, to support or feedback
+- a user account area (5), for example, showing a username, sign-out link or links to platform-wide destinations 
 
 In Figma, you can select 'custom', 'accounts area', or 'flexible (or mixed)' links. 
 
-You can use the component's HTML slot to add other items to the right of the MOJ header. 
+If the built-in layouts do not work for your needs, you can use the component's HTML slot to add other items to the right of the MOJ header. 
 
 #### Crest
 
@@ -40,8 +39,6 @@ You can read [branding guidance on the Royal Coat of Arms](https://www.communica
 #### Organisation or service name
 
 Add your organisation name, service name, or both. These go in the left hand side of the MOJ header. Only the name next to the crest is bolded.
-
-You can make the organisation and service name smaller in Figma by selecting 'compact'. This may be helpful if you have a lot of items in the header.
 
 ['MOJ' is the correct style for 'Ministry of Justice'](/content-standards/style-guide/#:~:text=people%20on%20probation.-,MOJ,-Use%20MOJ%20for), rather than MoJ. 
 
@@ -58,7 +55,7 @@ Add your service name to the [GOV.UK service navigation component](https://desig
 - there's no room in the GOV.UK service navigation component
 - you're not adding the organisation name to the header (and therefore the area in the header next to the crest would be blank)
 
-Do not use the [primary navigation component](/components/primary-navigation/) to display the . It was archived in November 2026. 
+Do not use the [primary navigation component](/components/primary-navigation/) with the MOJ header. It was archived in December 2026. 
 
 #### Adding the service name without the organisation name
 
@@ -70,13 +67,14 @@ You can add the service name to the MOJ header (without the organisation name) i
 
 #### User account area
 
-You can make your own user account area in the MOJ header. This could include a:
+The user account area includes a:
 
 - username -- which could be an email address
-- link to a page for the user to manage their details 
 - sign-out link
 
-If your service displays email addresses in the header (or if you expect long user names) you may end up with a crowded header. The component has a maximum width for the username -- usernames longer than that will be cut off.
+You can also add a link to a page for the user to manage their details 
+
+If your service displays email addresses in the header (or if you expect long user names) you may end up with a crowded header. The component has a maximum width for the username -- usernames longer than that will be cut off and have elipses added to the end.
 
 You might prefer to:
 
@@ -91,7 +89,7 @@ Keep global links in line (rather than stacked).
 
 #### Example of a stacked user account area
 
-If you add 3 items (including 2 links) to the user account area, it's best to stack the items. This will help with spacing. 
+If you add 3 or more items to the user account area they will stack. This is to help with spacing. 
 
 <p><img src="{{ 'assets/images/header-user-account-stacked.png' | rev | url }}" alt=""></p>
 
