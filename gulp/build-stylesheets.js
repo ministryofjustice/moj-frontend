@@ -1,24 +1,11 @@
-const { glob } = require('glob')
 const gulp = require('gulp')
 
+const { buildStylesheets } = require('./tasks/package-styles')
 const { compileStyles } = require('./tasks/styles')
 
 gulp.task('build:stylesheets', async () => {
-  const modulePaths = await glob('moj/**/*.scss', {
-    cwd: 'src',
-    nodir: true
-  })
-
-  // Apply PostCSS transforms (e.g. vendor prefixes)
-  for (const modulePath of modulePaths) {
-    await compileStyles(modulePath, {
-      srcPath: 'src',
-      destPath: 'package',
-
-      // Customise output
-      output: { file: modulePath }
-    })()
-  }
+  await buildStylesheets('package')
+  await buildStylesheets('package', { prototypeKit: true })
 })
 
 gulp.task(
