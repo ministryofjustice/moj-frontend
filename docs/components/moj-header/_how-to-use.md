@@ -48,7 +48,7 @@ You can make the organisation name a link too, but you do not need to. Avoid hav
 
 #### Example of the service name in the service navigation component
 
-<p><img src="{{ 'assets/images/header-service-navigation.png' | rev | url }}" alt="MOJ header featuring the organisation name. The GOV.UK service navigation component includes the ‘Manage your HCF cases’ service name, with navigation links for Your cases, All cases, Search and Reporting."></p>
+{% example template="examples/service-nav", colocated=true, height=590 %}
 
 Add your service name to the [GOV.UK service navigation component](https://design-system.service.gov.uk/components/service-navigation/). You can add it to the MOJ header instead if: 
 
@@ -85,17 +85,17 @@ You might prefer to:
 
 Keep global links in line (rather than stacked). 
 
-<p><img src="{{ 'assets/images/header-user-account.png' | rev | url }}" alt=""></p>
+{% example template="examples/nav", colocated=true, height=590 %}
 
 #### Example of a stacked user account area
 
 If you add 3 or more items to the user account area they will stack. This is to help with spacing. 
 
-<p><img src="{{ 'assets/images/header-user-account-stacked.png' | rev | url }}" alt=""></p>
+{% example template="examples/account", colocated=true, height=590 %}
 
 ### Using the MOJ header with the notification badge component
 
-<p><img src="{{ 'assets/images/header-with-notification-badge.png' | rev | url }}" alt="MOJ header for the ‘Manage data’ service, with navigation links for Data submissions, Reports and Your Account. A red notification badge displays the number 5 next to the Data submissions link."></p>
+{% example template="examples/notification-badge", colocated=true, height=590 %}
 
 You can view [guidance on using the MOJ header and notification badge components together](/components/notification-badge/). 
 
