@@ -51,7 +51,7 @@ To load all the Sass rules from both MOJ Frontend and GOV.UK Frontend, add the f
 @forward "@ministryofjustice/frontend/moj/all";
 ```
 
-MOJ Frontend requires Dart Sass 1.71.0 or later with the Node.js package importer enabled, because its Sass files use `pkg:` URLs internally. You can enable it by either:
+MOJ Frontend requires Dart Sass 1.79.0 or later with the Node.js package importer enabled, because its Sass files use `pkg:` URLs internally. You can enable it by either:
 
 - calling the Sass compiler from the command line with the `--pkg-importer=node` flag
 - using the JavaScript API with `importers: [new sass.NodePackageImporter()]` in the `options` object
