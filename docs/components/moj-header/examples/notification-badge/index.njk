@@ -1,0 +1,28 @@
+---
+layout: layouts/example.njk
+title: Header (example)
+---
+
+{%- from "moj/components/header/macro.njk" import mojHeader -%}
+{%- from "moj/components/notification-badge/macro.njk" import mojNotificationBadge -%}
+
+{{ mojHeader({
+  organisationLabel: {
+    text: "Ministry of Justice",
+    href: "#"
+  },
+  serviceLabel: {
+    text: "Manage data",
+    href: "#"
+  },
+  navigation: {
+    label: "Navigation",
+    items: [{
+      html: "Data submissions " + mojNotificationBadge({ text: "5"}),
+      href: "#"
+    }, {
+      text: "Messages",
+      href: "#"
+    }]
+  }
+}) }}
