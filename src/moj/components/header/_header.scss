@@ -145,6 +145,10 @@
   padding: govuk-spacing(2) 0;
 }
 
+.moj-header__link:has(.moj-notification-badge) {
+  padding-right: govuk-spacing(2);
+}
+
 .moj-header__nav-list-item--current {
   box-shadow: 5px 0 inset govuk-colour("blue");
 
