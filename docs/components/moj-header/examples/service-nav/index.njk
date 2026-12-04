@@ -1,0 +1,32 @@
+---
+layout: layouts/example.njk
+title: Header with GOV.UK Service Navigation (example)
+---
+
+{%- from "moj/components/header/macro.njk" import mojHeader -%}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
+{{ mojHeader({
+  organisationLabel: {
+    text: "Ministry of Justice",
+    href: "#"
+  }
+}) }}
+{{ govukServiceNavigation({
+  serviceName: "Manage your HCF cases",
+  serviceUrl: "#",
+  navigation: [{
+    text: "Your cases",
+    href: "#"
+  }, {
+    text: "All cases",
+    href: "#"
+  }, {
+    text: "Search",
+    href: "#"
+  }, {
+    text: "Reporting",
+    href: "#"
+  }]
+}) }}
+
