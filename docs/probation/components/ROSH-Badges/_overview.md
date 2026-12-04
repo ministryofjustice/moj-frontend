@@ -1,3 +1,12 @@
+---
+title: Overview
+order: 10
+tags: 'rosh-badges'
+permalink: false
+eleventyComputed:
+  override:eleventyNavigation: false
+---
+
 The ROSH badges component provides badge indicators for various states and statuses within the Probation Digital Services (ROSH) platform.
 
 ## Usage
