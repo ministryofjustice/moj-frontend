@@ -81,9 +81,9 @@ You might prefer to:
 - remove the domain from the email address, for example, displaying 'alexander.watkins3' for 'alexander.watkins3@justice.gov.uk'
 - remove the username (but not if users are sharing devices, for example, in a workplace)
 
-#### Example of the MOJ header with service-level links
+#### Example of the MOJ header with platform-level links
 
-Keep global links in line (rather than stacked). 
+Platform-level (or global-level) links are displayed in-line, rather than stacked. 
 
 {% example template="examples/nav", colocated=true, height=590 %}
 
