@@ -23,13 +23,7 @@ If you do not already have a GOV.UK prototype, you can find out how to [create a
 2. Navigate to your prototype folder by typing `cd` followed by the folder path (for example `cd ~/Documents/prototypes/juggling-licence`) 
 3. Run `npm install @ministryofjustice/frontend --save`
  
-If you’re using version 13 or later of the GOV.UK Prototype Kit, you can now use MOJ Design System components in your prototype.
- 
-If you’re using a version earlier than 13, you need to:
- 
-1. Open `app/assets/javascripts/application.js` 
-2. Add a new line underneath `window.GOVUKFrontend.initAll()`, and type `window.MOJFrontend.initAll()`
-3. Save the file.
+MOJ Frontend requires version 14 or later of the GOV.UK Prototype Kit, which supports the Sass package importer. You can now use MOJ Design System components in your prototype.
 
 ## Updating MOJ Frontend
 
