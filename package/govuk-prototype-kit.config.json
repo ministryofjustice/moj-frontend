@@ -98,7 +98,7 @@
     }
   ],
   "nunjucksPaths": ["/"],
-  "sass": ["/moj-prototype-kit/all.scss"],
+  "sass": ["/moj/all.scss"],
   "scripts": [
     {
       "path": "/moj/moj-frontend.min.js",

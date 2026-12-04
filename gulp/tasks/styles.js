@@ -6,7 +6,7 @@ const { fileURLToPath } = require('url')
 const postcss = require('postcss')
 const postcssrc = require('postcss-load-config')
 const scss = require('postcss-scss')
-const { compileAsync } = require('sass-embedded')
+const { compileAsync, NodePackageImporter } = require('sass-embedded')
 
 /**
  * Compile Sass task
@@ -14,10 +14,7 @@ const { compileAsync } = require('sass-embedded')
  * @param {string} assetPath
  * @param {CompileStylesOptions} entry
  */
-function compileStyles(
-  assetPath,
-  { srcPath, destPath, output = {}, transform }
-) {
+function compileStyles(assetPath, { srcPath, destPath, output = {} }) {
   const { name } = parse(assetPath)
 
   /**
@@ -53,6 +50,7 @@ function compileStyles(
     if (options.to.endsWith('.css')) {
       ;({ css, sourceMap: map } = await compileAsync(options.from, {
         loadPaths: ['node_modules'],
+        importers: [new NodePackageImporter()],
         quietDeps: true,
         sourceMap: true,
         sourceMapIncludeSources: true
@@ -74,9 +72,6 @@ function compileStyles(
     // Use Sass source when not compiling
     if (!css) {
       css = await readFile(options.from)
-      if (transform) {
-        css = transform(css.toString())
-      }
     }
 
     // Locate PostCSS config
@@ -112,7 +107,6 @@ module.exports = {
  * @property {string} srcPath - Source directory
  * @property {string} destPath - Destination directory
  * @property {{ file?: string }} [output] - Output options
- * @property {(source: string) => string} [transform] - Transform Sass source
  */
 
 /**
