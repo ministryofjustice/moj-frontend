@@ -6,7 +6,7 @@ permalink: false
 eleventyComputed:
   override:eleventyNavigation: false
 ---
-Code has been added for this component. There may be other code blocks in the [‘opposing highlights’ Github discussion]({{ githuburl }}).
+Code has been added for this component. There may be other code blocks in the ['text' highlights’ Github discussion](https://github.com/ministryofjustice/moj-frontend/discussions/2839).
 
 
 ### Code block 1: CSS
@@ -113,10 +113,8 @@ This is an example of an 'AI suggestion' highlight.
 
 #### How to use the code
 
-This is an example of an AI suggestion highlight with redactions overlaid.
-
-
+This is an example of an AI-suggestion highlight with redactions overlaid.
 
 ## Contribute code for this component
 
-If you have code that is relevant to this component you can add it to the [Github discussion]({{ githuburl }}). This helps other people to use it in their service.
+If you have code that is relevant to this component you can add it to the [Github discussion](https://github.com/ministryofjustice/moj-frontend/discussions/2839). This helps other people to use it in their service.
