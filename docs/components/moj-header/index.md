@@ -1,5 +1,6 @@
 ---
 title: MOJ header
+redirect_from: components/header
 tabs: true
 tabCollection: moj-header
 status: Official

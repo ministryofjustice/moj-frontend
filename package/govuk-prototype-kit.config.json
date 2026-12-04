@@ -42,7 +42,7 @@
     },
     {
       "importFrom": "moj/components/header/macro.njk",
-      "macroName": "Header"
+      "macroName": "mojHeader"
     },
     {
       "importFrom": "moj/components/identity-bar/macro.njk",
