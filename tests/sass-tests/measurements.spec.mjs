@@ -1,11 +1,12 @@
 import path from 'path'
 import { pathToFileURL } from 'url'
 
-import { compileString } from 'sass-embedded'
+import { compileString, NodePackageImporter } from 'sass-embedded'
 
-function compile(source) {
+function compile(source, loadPaths = []) {
   return compileString(source, {
-    loadPaths: ['node_modules'],
+    importers: [new NodePackageImporter()],
+    loadPaths,
     url: pathToFileURL(
       path.join(process.cwd(), 'tests/sass-tests/fixture.scss')
     ),
@@ -17,7 +18,7 @@ describe('MOJ measurement settings', () => {
   test('defaults to GOV.UK measurement values', () => {
     const css = compile(`
       @use "../../src/moj/all" as moj;
-      @use "govuk-frontend/dist/govuk/base" as govuk;
+      @use "pkg:govuk-frontend/base" as govuk;
 
       .result {
         --govuk-page-width: #{govuk.$govuk-page-width};
@@ -37,7 +38,7 @@ describe('MOJ measurement settings', () => {
     'inherits GOV.UK configuration applied with @%s',
     (rule) => {
       const css = compile(`
-        @${rule} "govuk-frontend/dist/govuk" with (
+        @${rule} "pkg:govuk-frontend" with (
           $govuk-page-width: 1100px,
           $govuk-gutter: 40px
         );
@@ -55,11 +56,32 @@ describe('MOJ measurement settings', () => {
     }
   )
 
+  test('inherits configuration from a GOV.UK load-path import', () => {
+    const css = compile(
+      `
+        @use "govuk-frontend/dist/govuk" with (
+          $govuk-page-width: 1100px,
+          $govuk-gutter: 40px
+        );
+        @use "../../src/moj/all" as moj;
+
+        .result {
+          --moj-page-width: #{moj.$moj-page-width};
+          --moj-gutter: #{moj.$moj-gutter};
+        }
+      `,
+      ['node_modules']
+    )
+
+    expect(css).toContain('--moj-page-width: 1100px')
+    expect(css).toContain('--moj-gutter: 40px')
+  })
+
   test.each(['use', 'forward'])(
     'allows MOJ values to override inherited GOV.UK values with @%s',
     (rule) => {
       const css = compile(`
-      @${rule} "govuk-frontend/dist/govuk" with (
+      @${rule} "pkg:govuk-frontend" with (
         $govuk-page-width: 1100px,
         $govuk-gutter: 40px
       );
