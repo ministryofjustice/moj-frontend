@@ -1,7 +1,7 @@
 const path = require('path')
 
 const { test, expect } = require('@playwright/test')
-const { compile } = require('sass-embedded')
+const { compile, NodePackageImporter } = require('sass-embedded')
 
 const { bundleComponent } = require('../../lib/bundle.js')
 const { render, getExamples } = require('../../lib/components.js')
@@ -58,6 +58,7 @@ test.describe('header', () => {
       'MOJHeader'
     )
     componentStyles = compile(path.join(__dirname, '_header.scss'), {
+      importers: [new NodePackageImporter()],
       loadPaths: [path.join(__dirname, '../../../../node_modules')],
       quietDeps: true
     }).css
