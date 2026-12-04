@@ -14,7 +14,10 @@ const { compileAsync } = require('sass-embedded')
  * @param {string} assetPath
  * @param {CompileStylesOptions} entry
  */
-function compileStyles(assetPath, { srcPath, destPath, output = {} }) {
+function compileStyles(
+  assetPath,
+  { srcPath, destPath, output = {}, transform }
+) {
   const { name } = parse(assetPath)
 
   /**
@@ -71,6 +74,9 @@ function compileStyles(assetPath, { srcPath, destPath, output = {} }) {
     // Use Sass source when not compiling
     if (!css) {
       css = await readFile(options.from)
+      if (transform) {
+        css = transform(css.toString())
+      }
     }
 
     // Locate PostCSS config
@@ -106,6 +112,7 @@ module.exports = {
  * @property {string} srcPath - Source directory
  * @property {string} destPath - Destination directory
  * @property {{ file?: string }} [output] - Output options
+ * @property {(source: string) => string} [transform] - Transform Sass source
  */
 
 /**

@@ -1,3 +1,10 @@
+## [12.0.2](https://github.com/ministryofjustice/moj-frontend/compare/v12.0.1...v12.0.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* create a separate prototype-kit build of the sass ([#2834](https://github.com/ministryofjustice/moj-frontend/issues/2834)) ([b77f2db](https://github.com/ministryofjustice/moj-frontend/commit/b77f2db3c69df6a9cec75891dc1fd0b2f288760c))
+
 ## [12.0.1](https://github.com/ministryofjustice/moj-frontend/compare/v12.0.0...v12.0.1) (2026-11-17)
 
 
