@@ -9,7 +9,7 @@ eleventyNavigation:
   order: 40
 ---
 
-<b>Last updated: 9 November 2026</b>
+<b>Last updated: 7 December 2026</b>
 
 This roadmap shows what we're working on and planning to do next. It's not fixed -- our plans might change as we learn more, respond to feedback, or adjust priorities. 
 
@@ -17,18 +17,12 @@ The roadmap is for transparency, to help with decision making, and encourage col
 
 <hr>
 
-## Releases since July 2026
-
-Since the introduction of a [sitemap](/sitemap/), the Design System documentation site is now fully accessible. 
-
-We've made content clearer on [building block statuses](/design-system-statuses/). This is to help users understand how they should be used.  
-
-### New and improved building blocks
+## Releases since August 2026
 
 We released improvements to the following components, taking them from 'to be reviewed' to 'official' status:
 
 - [scrollable pane component](/components/scrollable-pane/) 
-- ['add another' component](/components/add-another/)
+- [MOJ header component](/components/add-another/)
 - [search component](/components/search/)
 
 We've added 3 new building blocks:
@@ -36,14 +30,17 @@ We've added 3 new building blocks:
 - [spinner progress indicator component](/components/spinner-progress-indicator/)
 - [confirm an action pattern](/patterns/confirm-an-action/)
 
+We've archived the [primary navigation component](/archive/primary-navigation/). This is because the need has been met by the [GOV.UK service navigation component](https://design-system.service.gov.uk/components/service-navigation/). 
+
 <hr>
 
 ## What we're working on now
  
 The team is now:
 
-- finishing off a joint discovery into the [MOJ header component](/components/moj-header/) and [primary navigation component](/components/primary-navigation/)
-- preparing for research interviews on the [filter component](/components/filter/) -- [contact the team to get involved](/help/)
+- developing a component to help users identify the correct person across probation services
+- developing the [inset text (highlighted) component](/components/moj-header/) to 'official' status
+- reviewing a new, accessible component that helps users identify text highlights   
 
 <hr>
 
@@ -51,14 +48,5 @@ The team is now:
 
 Next, the team will be:
  
-- helping users identify the correct person across probation services
-- identifying the changes needed to bring the filter component to 'official' status
-
-<hr>
-
-## The future 
-
-In the coming months we'll:
-
-- continue to iterate 'to be reviewed' building blocks, to bring them to 'official' status
-- work across MOJ domains to develop building blocks
+- identifying the changes needed to bring the filter component to 'official' status=
+- reviewing risk components in the Probation Digital space
