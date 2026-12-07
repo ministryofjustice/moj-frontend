@@ -20,9 +20,9 @@ View [guidance on how to use the MOJ header](#how-to-use-tab).
 Use this component on services on the MOJ domain (\[myservice\].justice.service.gov.uk`), except for: 
 
 - DPS (Digital Prisons Services) -- use the [DPS header component (opens in Figma)](https://www.figma.com/design/DhGdok6Nx5UKK9dAKZq6Ay/DPS--Prison--Figma-Kit?node-id=3316-719&t=QDVacXH3FUpQodk8-0)
-- PDS (Probation Digital Services) - use the [PDS header component](/probation/components/pds-header/)
+- PDS (Probation Digital Services) -- use the [PDS header component](/probation/components/pds-header/)
 
-Internal Legal Aid Agency (LAA) services use the MOJ header component alongside the [Legal Aid Agency (LAA) header and navigation pattern (opens in Figma)](https://www.figma.com/design/YmsGDiZYlG6vsuPnls8kcA/Design-patterns---LAA-Digital?node-id=5959-17719&t=ZvhJQLSFPe5to6fI-0) .
+Internal Legal Aid Agency (LAA) services use the MOJ header component alongside the [Legal Aid Agency (LAA) header and navigation pattern (opens in Figma)](https://www.figma.com/design/YmsGDiZYlG6vsuPnls8kcA/Design-patterns---LAA-Digital?node-id=5959-17719&t=ZvhJQLSFPe5to6fI-0).
 
 Public-facing services on the GOV.UK domain should use the [GOV.UK header](https://design-system.service.gov.uk/components/header/). 
 
