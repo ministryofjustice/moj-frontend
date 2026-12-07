@@ -55,6 +55,7 @@
 
 <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
 {% set menuHtml %}
+<div class="moj-header__account js-moj-header__wrap-item">
   <moj-menu-toggle menu="#sidebar" breakpoint="800">
       <button>
         <svg width="15" height="9" viewBox="0 0 15 9" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -63,6 +64,7 @@
         <span>Menu</span>
       </button>
   </moj-menu-toggle>
+</div>
 {% endset %}
 
 {{ mojHeader({
