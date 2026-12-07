@@ -1,7 +1,6 @@
 @use "../moj-frontend" as *;
 
 .moj-header--docs {
-  padding-top: govuk-spacing(3);
   border-bottom: 10px solid govuk-colour("magenta", $variant: "primary");
   background-color: #220051;
 }
@@ -11,7 +10,6 @@
   justify-content: space-between;
   align-items: center;
   margin: 0 govuk-spacing(4);
-  padding-bottom: 12px;
 }
 
 .moj-header--docs .moj-header__logo {
