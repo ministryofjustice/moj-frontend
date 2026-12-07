@@ -22,7 +22,7 @@ The roadmap is for transparency, to help with decision making, and encourage col
 We released improvements to the following components, taking them from 'to be reviewed' to 'official' status:
 
 - [scrollable pane component](/components/scrollable-pane/) 
-- [MOJ header component](/components/add-another/)
+- [MOJ header component](/components//moj-header/)
 - [search component](/components/search/)
 
 We've added 3 new building blocks:
@@ -39,7 +39,7 @@ We've archived the [primary navigation component](/archive/primary-navigation/).
 The team is now:
 
 - developing a component to help users identify the correct person across probation services
-- developing the [inset text (highlighted) component](/components/moj-header/) to 'official' status
+- developing the [inset text (highlighted) component](/components/inset-text-highlighted/) to 'official' status
 - reviewing a new, accessible component that helps users identify text highlights   
 
 <hr>
@@ -48,5 +48,5 @@ The team is now:
 
 Next, the team will be:
  
-- identifying the changes needed to bring the filter component to 'official' status=
+- identifying the changes needed to bring the filter component to 'official' status
 - reviewing risk components in the Probation Digital space
