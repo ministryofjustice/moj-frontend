@@ -155,6 +155,11 @@
   @include govuk-media-query($from: "tablet") {
     box-shadow: 0 -5px inset govuk-colour("blue");
   }
+
+  @media (forced-colors: active) {
+    outline: 5px solid CanvasText;
+    outline-offset: 2px;
+  }
 }
 
 .moj-header__account {
