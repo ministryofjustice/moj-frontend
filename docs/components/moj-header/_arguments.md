@@ -79,4 +79,4 @@
 | classes    | string | No       | Classes to add to the tag.                                                                                                         |
 | attributes | object | No       | HTML attributes (for example data attributes) to add to the tag.                                                                   |
 
-_If you're using Nunjucks macros in production with `html` options, or ones ending with `html`, you must sanitise the HTML to protect against [cross-site scripting exploits](https://developer.mozilla.org/en-US/docs/Glossary/Cross-site_scripting)._
+_If you're using Nunjucks macros in production with `html` options, options ending with `html`, or `slots.end`, you must sanitise the HTML to protect against [cross-site scripting exploits](https://developer.mozilla.org/en-US/docs/Glossary/Cross-site_scripting)._

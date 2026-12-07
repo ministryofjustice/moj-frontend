@@ -5,7 +5,7 @@
 ## Examples
 
 ```njk
-{{ Header({
+{{ mojHeader({
   organisationLabel: {
     text: 'Organisation name',
     href: '#'
