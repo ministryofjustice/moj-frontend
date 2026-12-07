@@ -55,7 +55,7 @@ Add your service name to the [GOV.UK service navigation component](https://desig
 - there's no room in the GOV.UK service navigation component
 - you're not adding the organisation name to the header (and therefore the area in the header next to the crest would be blank)
 
-Do not use the [primary navigation component](/components/primary-navigation/) with the MOJ header. It was archived in December 2026. 
+Do not use the [primary navigation component](/archive/primary-navigation/) with the MOJ header. It was archived in December 2026. 
 
 #### Adding the service name without the organisation name
 
