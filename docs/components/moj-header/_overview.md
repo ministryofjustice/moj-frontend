@@ -24,7 +24,7 @@ Use this component on services on the MOJ domain (\[myservice\].justice.service.
 
 Internal Legal Aid Agency (LAA) services use the MOJ header component alongside the [Legal Aid Agency (LAA) header and navigation pattern (opens in Figma)](https://www.figma.com/design/YmsGDiZYlG6vsuPnls8kcA/Design-patterns---LAA-Digital?node-id=5959-17719&t=ZvhJQLSFPe5to6fI-0).
 
-Public-facing services on the GOV.UK domain should use the [GOV.UK header](https://design-system.service.gov.uk/components/header/). 
+Public-facing services on the GOV.UK domain should use the [GOV.UK header component](https://design-system.service.gov.uk/components/header/). 
 
 If you need help choosing a header for an MOJ service, you can [contact the MOJ Design System team](https://design-patterns.service.justice.gov.uk/help/). 
 
