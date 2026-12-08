@@ -1,3 +1,64 @@
+# [13.0.0](https://github.com/ministryofjustice/moj-frontend/compare/v12.0.2...v13.0.0) (2026-12-07)
+
+
+### Features
+
+* **header:** Updated MOJ header component ([#2809](https://github.com/ministryofjustice/moj-frontend/issues/2809)) ([0b11111](https://github.com/ministryofjustice/moj-frontend/commit/0b111115028e0e53b7873a1463d52d9f7fb03619))
+* move to using pkg urls for sass compilation for govuk-prototype kit support ([#2829](https://github.com/ministryofjustice/moj-frontend/issues/2829)) ([bb69dc4](https://github.com/ministryofjustice/moj-frontend/commit/bb69dc40a0157c34f3355e19c9c41eeac6a7b0de))
+
+
+### BREAKING CHANGES
+
+* **header:** Updates to the MOJ Header component to bring it up to
+'Official' status. Archive the Primary Navigation component in favour of
+the GOV.UK Service Navigation. Improved documentation and examples.
+* This pull request updates the project to require and
+use the Sass package importer (`pkg:` URLs), modernizing how Sass
+dependencies are resolved and imported. It updates documentation, build
+scripts, tests, and source files to use the Node.js package importer,
+ensuring compatibility with Dart Sass 1.79.0+ and simplifying Sass
+imports. The changes also clarify requirements for using MOJ Frontend
+with the GOV.UK Prototype Kit.
+
+**Build and tooling updates:**
+
+* All Sass compilation commands and build scripts
+(`.github/workflows/sass.yml`, `gulp/tasks/styles.js`, `package.json`)
+now use the `--pkg-importer=node` flag or `NodePackageImporter` to
+support `pkg:` URLs for package imports.
+
+**Documentation improvements:**
+
+* Updated documentation to explain the new requirement for Dart Sass
+1.79.0+ and the Node.js package importer, including usage instructions
+for both CLI and JavaScript API, and clarified that load paths alone do
+not enable `pkg:` URLs.
+* Updated prototyping guidance to require GOV.UK Prototype Kit v14+ for
+compatibility with the Sass package importer.
+
+**Source and test Sass imports:**
+
+* Changed all internal Sass imports from paths like
+`"govuk-frontend/dist/govuk/base"` to the new `pkg:` URL form (e.g.,
+`"pkg:govuk-frontend/base"`) in both source files and Sass tests.
+
+**Test suite updates:**
+
+* Updated all Sass test helpers and Playwright component tests to use
+`NodePackageImporter` instead of `loadPaths`, and added new tests to
+ensure correct inheritance of configuration via both `pkg:` and
+traditional load-path imports.
+
+These changes ensure the project is compatible with the latest Sass best
+practices and package resolution mechanisms.
+
+## [12.0.2](https://github.com/ministryofjustice/moj-frontend/compare/v12.0.1...v12.0.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* create a separate prototype-kit build of the sass ([#2834](https://github.com/ministryofjustice/moj-frontend/issues/2834)) ([b77f2db](https://github.com/ministryofjustice/moj-frontend/commit/b77f2db3c69df6a9cec75891dc1fd0b2f288760c))
+
 ## [12.0.1](https://github.com/ministryofjustice/moj-frontend/compare/v12.0.0...v12.0.1) (2026-11-17)
 
 

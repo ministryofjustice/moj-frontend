@@ -1,7 +1,6 @@
 @use "../moj-frontend" as *;
 
 .moj-header--docs {
-  padding-top: govuk-spacing(3);
   border-bottom: 10px solid govuk-colour("magenta", $variant: "primary");
   background-color: #220051;
 }
@@ -11,12 +10,11 @@
   justify-content: space-between;
   align-items: center;
   margin: 0 govuk-spacing(4);
-  padding-bottom: 12px;
+  gap: 0 govuk-spacing(7);
 }
 
 .moj-header--docs .moj-header__logo {
   display: flex;
-  margin-right: auto;
   align-items: center;
 }
 
@@ -48,8 +46,11 @@
   flex-shrink: 0;
 }
 
-.moj-header moj-toggle {
-  @include govuk-media-query(920px) {
+.moj-header--docs moj-menu-toggle {
+  display: flex;
+  justify-self: flex-end;
+
+  @include govuk-media-query(800px) {
     display: none;
   }
 }
