@@ -43,6 +43,7 @@ jobs:
     permissions:
       contents: read
       statuses: write
+      pull-requests: write
     steps:
       - name: Set commit status as pending
         env:
@@ -95,6 +96,7 @@ jobs:
     permissions:
       contents: read
       statuses: write
+      pull-requests: write
     if: always()
     steps:
       - name: Set final commit status
