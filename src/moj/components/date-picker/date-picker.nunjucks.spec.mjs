@@ -67,7 +67,7 @@ describe('date picker macro', () => {
     test('passes the autocomplete value to the input', () => {
       const input = getByLabelText(component, 'Appointment date')
 
-      expect(input).toHaveAttribute('autocomplete')
+      expect(input).toHaveAttribute('autocomplete', 'bday')
     })
   })
 
