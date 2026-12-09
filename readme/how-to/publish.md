@@ -3,7 +3,7 @@
 To publish a new version of the moj-frontend package, you need to create a pull
 request (PR) with the changes you want to release. The PR title should follow
 the angular commit message guidelines, as described in the
-[Versioning](versioning.md) section.
+[Versioning](../versioning.md) section.
 
 Once the PR has been approved and merged, the CI/CD pipeline will automatically
 build and publish any changes to the design system website.
@@ -47,6 +47,6 @@ in dry run mode.
 3. When the workflow has completed, check the [npm package
    page](https://www.npmjs.com/package/@ministryofjustice/moj-frontend) to
    confirm that the new version has been published. Also check the [GitHub
-   releases page](https://://github.com/ministryofjustice/moj-frontend/releases)
+   releases page](https://github.com/ministryofjustice/moj-frontend/releases)
    to confirm that a new release has been created with the correct version
    number and edit the release note.
