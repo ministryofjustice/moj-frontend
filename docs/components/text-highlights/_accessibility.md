@@ -1,7 +1,7 @@
 ---
 title: Accessibility
 order: 30
-tags: 'opposing-highlights'
+tags: 'text-highlights'
 permalink: false
 eleventyComputed:
   override:eleventyNavigation: false

@@ -1,7 +1,7 @@
 ---
 title: Code
 order: 40
-tags: 'opposing-highlights'
+tags: 'text-highlights'
 permalink: false
 eleventyComputed:
   override:eleventyNavigation: false
@@ -94,9 +94,7 @@ This is an example of an 'AI suggestion' highlight.
     example redaction
   </span>
   <span class="govuk-visually-hidden">AI suggestion start </span>
-  <span
-    class="moj-highlight moj-highlight--redaction moj-highlight--ai-suggestion"
-  >
+  <span class="moj-highlight moj-highlight--redaction moj-highlight--ai-suggestion">
     example AI suggestion
   </span>
   <span class="govuk-visually-hidden"> AI suggestion end</span>

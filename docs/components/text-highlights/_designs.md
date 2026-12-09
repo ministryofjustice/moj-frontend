@@ -1,7 +1,7 @@
 ---
 title: Designs
 order: 20
-tags: 'opposing-highlights'
+tags: 'text-highlights'
 permalink: false
 eleventyComputed:
   override:eleventyNavigation: false
