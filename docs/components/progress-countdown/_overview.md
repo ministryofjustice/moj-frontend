@@ -25,7 +25,7 @@ Probation Accounts uses the progress countdown to display:
 
 - progress made against an overall order or sentence using start and end dates
 - progress made against requirements and conditions using total expected hours, days or months and what’s been completed
-- Time completed and remaining is displayed in years, months, days and hours
+- time completed and remaining is displayed in years, months, days and hours
 
 ### Contribute to this component
 You can help develop this component by adding information to the [‘progress countdown’ Github discussion]({{ githuburl }}). This helps other people to use it in their service.
