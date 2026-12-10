@@ -6,7 +6,7 @@ permalink: false
 eleventyComputed:
   override:eleventyNavigation: false
 ---
-Accessibility findings have been added for this component. There may be more findings in the [‘opposing highlights’ Github discussion]({{ githuburl }}).
+Accessibility findings have been added for this component. There may be more findings in the [‘text highlights’ Github discussion]({{ githuburl }}).
 
 
 ### Internal review

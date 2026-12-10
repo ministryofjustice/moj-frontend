@@ -6,7 +6,7 @@ permalink: false
 eleventyComputed:
   override:eleventyNavigation: false
 ---
-A Figma design has been added for this component. There may be more links and resources in the [‘opposing highlights’ Github discussion]({{ githuburl }}).
+A Figma design has been added for this component. There may be more links and resources in the [‘text highlights’ Github discussion]({{ githuburl }}).
 
 
 ### Figma
