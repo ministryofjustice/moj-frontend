@@ -17,4 +17,4 @@ If you work outside MOJ, go to the [MOJ Figma Kit on the Figma community platfor
 
 ### Contribute prototypes and Figma links
 
-If you have design files that are relevant to this component you can add them to the [Github discussion](https://github.com/ministryofjustice/moj-frontend/discussions/2839). This helps other people to use it in their service.
+If you have design files that are relevant to this component you can add them to the [Github discussion]({{ githuburl }}). This helps other people to use it in their service.
