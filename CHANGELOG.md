@@ -1,3 +1,10 @@
+## [13.0.1](https://github.com/ministryofjustice/moj-frontend/compare/v13.0.0...v13.0.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **date-picker:** allow autocomplete parameter to be set by user, defaulting to off ([#2886](https://github.com/ministryofjustice/moj-frontend/issues/2886)) ([fd0421c](https://github.com/ministryofjustice/moj-frontend/commit/fd0421cc015363cec0a490e50473c33e2d7e519d)), closes [#2863](https://github.com/ministryofjustice/moj-frontend/issues/2863)
+
 # [13.0.0](https://github.com/ministryofjustice/moj-frontend/compare/v12.0.2...v13.0.0) (2026-12-07)
 
 

@@ -59,6 +59,30 @@ describe('date picker macro', () => {
     })
   })
 
+  describe('with autocomplete', () => {
+    beforeAll(() => {
+      example = 'with autocomplete'
+    })
+
+    test('passes the autocomplete value to the input', () => {
+      const input = getByLabelText(component, 'Appointment date')
+
+      expect(input).toHaveAttribute('autocomplete', 'bday')
+    })
+  })
+
+  describe('with autocomplete removed', () => {
+    beforeAll(() => {
+      example = 'with autocomplete removed'
+    })
+
+    test('does not render the autocomplete attribute', () => {
+      const input = getByLabelText(component, 'Appointment date')
+
+      expect(input).not.toHaveAttribute('autocomplete')
+    })
+  })
+
   describe('with error', () => {
     beforeAll(() => {
       example = 'with error'
