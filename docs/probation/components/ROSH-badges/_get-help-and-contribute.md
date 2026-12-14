@@ -12,7 +12,6 @@ eleventyComputed:
 ### Get help
 You can [contact the MOJ Design System team for help or support using this component](https://design-patterns.service.justice.gov.uk/help).
 
-
 ### Help improve this component
 The MOJ Design System team would like to hear:
 
