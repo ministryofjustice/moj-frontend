@@ -29,9 +29,9 @@ docs/components/<component-name>/
 | File or directory | What it does |
 | --- | --- |
 | `index.md` | The component's page and main metadata: title, summary, status and whether to show tabs. |
-| `<component-name>.11tydata.js` | Shared component data such as its discussion link, Figma link, display name and tab collection. |
+| `<component-name>.11tydata.js` | Component data such as the Github discussion link, Figma link, display name and tab collection. |
 | `_overview.md`, `_how-to-use.md`, `_examples.md` | Content for individual documentation tabs. Each section can include Markdown, Nunjucks, examples and images. |
-| `_get-help-and-contribute.md` | Includes the shared help and contribution content. |
+| `_get-help-and-contribute.md` | Includes the standard help and contribution content. |
 | `_arguments.md` | Macro option table shown with colocated examples in the Nunjucks source tab. This file is ignored as a standalone Eleventy input and read by the example shortcode. |
 | `examples/` | Live Nunjucks example pages used by the example shortcode. |
 | `examples/examples.11tydata.js` | Shared settings for example pages, including their example layout and navigation behavior. |
@@ -41,7 +41,7 @@ convention for internal section content. By itself it does not make the file a
 tab, or prevent it from being built as a standalone page.
 The `tags`, `order`, `permalink` and navigation data described below determine
 how those files are collected and rendered. `_arguments.md` is a special case:
-it is explicitly ignored by Eleventy and read by the example shortcode.
+it's explicitly ignored by Eleventy and read by the example shortcode.
 
 ## Component data file
 
@@ -52,7 +52,7 @@ includes:
 | Key | Required | Purpose |
 | --- | --- | --- |
 | `blockTitle` | optional | Display name used in contribution/help text; defaults to the page title when omitted. |
-| `githuburl` | required | Link to the component or pattern discussion on github. |
+| `githuburl` | required | Link to the component or pattern discussion on Github. |
 | `figma_link` | optional | Figma link used for the component examples. |
 | `tabCollection` | required | Collection key used to find and order the pages displayed as content tabs. |
 
@@ -60,7 +60,7 @@ includes:
 
 The component `index.md` page frontmatter sets the title, summary, status and
 whether to show tabs. Data in this frontmatter overrides the component's shared
-data file. But *does not* cascade to the other files in the component directory.
+data file. But it *does not* cascade to the other files in the component directory.
 Example frontmatter for a component page:
 
 ```yaml
@@ -68,6 +68,7 @@ Example frontmatter for a component page:
 title: My component
 lede: A short description of the component.
 tabs: true
+redirect_from: components/old-component
 status: Official
 statusDate: March 2026
 statusAction: Updated
@@ -76,9 +77,10 @@ statusAction: Updated
 | Key | Required | Purpose |
 | --- | --- | --- |
 | `title` | required | Page heading and navigation label. |
-| `lede` | optional | Short summary shown under the page heading and in component, page or pattern listings pages. |
+| `lede` | optional | Short summary shown under the page heading and in a component, page or pattern listings pages. |
 | `tabs` | optional | Set to `true` to render the page's collected content as tabs. |
-| `status` | required | Content maturity label: `Official`, `To be reviewed`, `Experimental` or `Archived`. |
+| `redirect_from` | optional | If a component has been moved, add the old url in order to generate a redirect. See [./add-a-redirect.md] |
+| `status` | required | Content status: `Official`, `To be reviewed`, `Experimental` or `Archived`. |
 | `statusDate` | required | Date or period displayed with the status. |
 | `statusAction` | optional | Use to override the default status action if needed.  |
 
@@ -88,10 +90,9 @@ component, pattern or page.
 > Updated in September 2026 
 
 The action verb is automatically generated based on the `status` value. It can
-be overridden with `statusAction` if the default verb is incorrect - e.g. when
+be overridden with `statusAction` if the default verb is incorrect - for example when
 an update has been made to a 'To be reviewed' component, but it has not moved to
 'Official' yet.
-
 
 Each other file within the component directory also needs frontmatter. Any file
 that is intended to appear as a tab needs a `tags` value that matches the
@@ -111,14 +112,13 @@ eleventyComputed:
 | Key | Required | Purpose |
 | --- | --- | --- |
 | `title` | required | Tab heading and navigation label. |
-| `order` | required | Number used to order the tabs in ascending numerical order. Use 10, 20, 30.. for easier content insertion  |
+| `order` | required | Number used to order the tabs in ascending numerical order. Use 10, 20, 30 and so on for easier content insertion  |
 | `tags` | required | Tag used to collect the component's tab pages. Must match
 the `tabCollection` value in the component data file. |
 | `permalink` | required | Set to `false` so that the tab pages are not built as
 standalone pages. |
 | `eleventyComputed.override:eleventyNavigation` | required | Set to `false` so
 that the tab pages are not included in the side navigation. |
-
 
 Use the same tag on each section, and choose increasing order values for the
 desired tab sequence (for example, 10, 20, 30). Files without that tag will
@@ -170,7 +170,7 @@ To add a coded example to the content, use the `example` shortcode:
 be open on page load. |
 
 There is JavaScript to automatically resize the iframe to fit the content, but the `height` value should be set to a reasonable value to prevent the
-page jumping when the example is first loaded, or if javascript is not working.
+page jumping when the example is first loaded, or if JavaScript is not working.
 
 ## Add an image
 
@@ -189,4 +189,4 @@ example:
 ```
 
 Wrapping the image in a `<p>` is necessary to ensure correct spacing in the
-page. You must write useful alternative text for images. 
+page. Work with a content designer to get good alternative text for all images (except decorative). 
