@@ -1,5 +1,5 @@
 ---
-title: Risk of serious harm (ROSH) badge
+title: Risk of serious harm badge
 tabs: true
 status: Official
 statusAction: Created

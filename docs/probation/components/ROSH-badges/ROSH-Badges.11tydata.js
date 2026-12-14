@@ -1,4 +1,4 @@
 export default {
-  tabCollection: 'rosh-badge',
+  tabCollection: 'rosh-badges',
   blockTitle: 'ROSH badge'
 }

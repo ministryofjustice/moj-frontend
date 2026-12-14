@@ -1,7 +1,7 @@
 ---
 title: How to use
 order: 20
-tags: 'rosh-badge'
+tags: 'rosh-badges'
 permalink: false
 eleventyComputed:
   override:eleventyNavigation: false
