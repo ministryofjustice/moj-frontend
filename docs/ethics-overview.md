@@ -11,4 +11,4 @@ eleventyNavigation:
 
 The ethics guidance moved to the MOJ Service Standard website in December 2026.
 
-You can view the [ethics guidance on the MOJ Service Standard website](https://service-standard.justice.gov.uk/ethics/). 
+View the [ethics guidance on the MOJ Service Standard website](https://service-standard.justice.gov.uk/ethics/). 
