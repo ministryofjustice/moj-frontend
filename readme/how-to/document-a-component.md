@@ -68,6 +68,7 @@ Example frontmatter for a component page:
 title: My component
 lede: A short description of the component.
 tabs: true
+redirect_from: components/old-component
 status: Official
 statusDate: March 2026
 statusAction: Updated
@@ -78,6 +79,7 @@ statusAction: Updated
 | `title` | required | Page heading and navigation label. |
 | `lede` | optional | Short summary shown under the page heading and in a component, page or pattern listings pages. |
 | `tabs` | optional | Set to `true` to render the page's collected content as tabs. |
+| `redirect_from` | optional | If a component has been moved, add the old url in order to generate a redirect. See [./add-a-redirect.md] |
 | `status` | required | Content status: `Official`, `To be reviewed`, `Experimental` or `Archived`. |
 | `statusDate` | required | Date or period displayed with the status. |
 | `statusAction` | optional | Use to override the default status action if needed.  |
