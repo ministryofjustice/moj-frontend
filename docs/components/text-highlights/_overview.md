@@ -35,7 +35,7 @@ In Justice Redact, the component has the following styles:
 - blue with wavy text decoration to show what AI suggests could be redacted
 - orange with overlines and underlines to show what the user has redacted
  
-If you're planning to use these styles to apply and remove redactions, contact the Justice Redact team at [design-system@justice.gov.uk](mailto:design-system@justice.gov.uk) to discuss patterns.  
+If you're planning to use these styles to apply and remove redactions, contact the Design System team at [design-system@justice.gov.uk](mailto:design-system@justice.gov.uk) to discuss patterns.  
 
 ### Contribute to this component
 
