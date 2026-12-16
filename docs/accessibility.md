@@ -53,6 +53,8 @@ The copyright symbol in the footer is read out by some screen readers and does n
 
 There are 2 consecutive 'Skip to main content' links in the homepage header. This fails WCAG 2.2 Success Criterion 2.4.1 (Bypass Blocks). 
 
+Users cannot reset column sorting on the sortable table on the [content style guide updates page](https://design-patterns.service.justice.gov.uk/content-standards/style-guide-updates/).
+
 The [sitemap](/sitemap/) does not include a link to the [content style guide updates page](/content-standards/style-guide-updates/). This fails WCAG 2.2 Success Criterion 2.4.5 (Multiple Ways). 
 
 We plan to fix these issues by February 2027. 
