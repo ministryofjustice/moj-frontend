@@ -4,20 +4,12 @@ title: ROSH badge (example)
 redirect_from: examples/probation/rosh-badge
 ---
 
-{%- from "moj/components/domain-specific/probation/rosh-badge/macro.njk" import pdsHeader -%}
+{%- from "moj/components/domain-specific/probation/rosh-badge/macro.njk" import roshBadge -%}
 
-{{ pdsHeader({
-  environmentName: 'DEV',
-  environmentNameColour: 'govuk-tag--green',
-  name: 'Account name',
-  manageDetailsLink: '#',
-  servicesLink: '#',
-  services: [
-    {
-      heading: 'Service 1',
-      href: '#',
-      target: '_blank'
+{{ roshBadge({
+  data: {
+    assessment: {
+      overallRisk: 'HIGH'
     }
-  ],
-  titleLink: '#'
+  }
 }) }}
