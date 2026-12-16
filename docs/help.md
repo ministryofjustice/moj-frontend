@@ -14,8 +14,8 @@ lede: The MOJ Design System team supports people who use the Design System. Cont
 
 The team monitors the following channels and provides support. If you have any questions, get in touch on the:
 
-- [support Slack channel for MOJ staff](https://moj.enterprise.slack.com/archives/CH5RUSB27)
-- [support Slack channel for UK Government staff](https://ukgovernmentdigital.slack.com/archives/CJ6QDRDGC)
+- [Slack support channel for MOJ staff](https://moj.enterprise.slack.com/archives/CH5RUSB27)
+- [Slack support channel for UK Government staff](https://ukgovernmentdigital.slack.com/archives/CJ6QDRDGC)
 
 ### Contact us by email
 
