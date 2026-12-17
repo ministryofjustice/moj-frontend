@@ -2,6 +2,7 @@
 title: Primary navigation
 status: Archived
 statusDate: December 2026
+redirect_from: /components/primary-navigation
 ---
 
 {% banner "This component is archived" %}
