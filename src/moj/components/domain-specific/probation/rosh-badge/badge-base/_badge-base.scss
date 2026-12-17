@@ -33,19 +33,21 @@ $default-colour__text: govuk-colour("black");
 
   & .arns-badge-base__score {
     @include govuk-font(19, "bold");
+
+    padding: 2px;
+    border-left: 2px solid $primary-colour;
     color: govuk-colour("black");
 
     padding: 2px;
     border-left: 2px solid $primary-colour;
     background-color: $secondary-colour;
-
     align-content: center;
   }
 
   & .arns-badge-base__static_or_dynamic {
     @include govuk-font(19, "regular");
-    color: #282d30;
     border-left: 2px solid $primary-colour;
+    color: #282d30;
     background-color: #cecece;
     align-content: center;
   }
@@ -56,11 +58,7 @@ $default-colour__text: govuk-colour("black");
 }
 
 .arns-badge-base--very-high {
-  @include arns-badge-base-base(
-    $very-high-score-colour,
-    $very-high-score-colour--light,
-    $very-high-score-colour__text
-  );
+  @include arns-badge-base-base($very-high-score-colour, $very-high-score-colour--light, $very-high-score-colour__text);
 }
 
 .arns-badge-base--high {
