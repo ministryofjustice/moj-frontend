@@ -8,8 +8,11 @@ eleventyComputed:
 ---
 
 ## How to use
+Use the ROSH (risk of serious harm) badge component to display 1 of 4 risk bands.
 
-Use the ROSH badge component to display 1 of 4 risk bands.
+It's a compact component designed to be used where space is limited, for example in tables and cards.
+
+There's an expanded variant that displays additional risk information (ROSH widget component) in the [ARNS frontend component library](https://arns-frontend-components-dev.hmpps.service.justice.gov.uk/).
 
 
 ### Colour
@@ -17,7 +20,7 @@ There are specific outline and text colours assigned to each ROSH band. Do not u
 
 
 ### Content
-The badge should only display the name of the risk tool ('risk of serious harm' or 'ROSH') and the risk band.
+The ROSH badge component should only display the name of the risk tool ('risk of serious harm' or 'ROSH') and the risk band.
 
 If you have space, spell out ‘risk of serious harm’ in full. This is best practice for names of risk tools. 
 
