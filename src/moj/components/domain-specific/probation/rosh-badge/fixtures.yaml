@@ -1,0 +1,48 @@
+examples:
+  # 1. Low risk band
+  - name: low
+    options:
+      data:
+        assessment:
+          overallRisk: LOW
+
+  # 2. Medium risk band
+  - name: medium
+    options:
+      data:
+        assessment:
+          overallRisk: MEDIUM
+
+  # 3. High risk band
+  - name: high
+    options:
+      data:
+        assessment:
+          overallRisk: HIGH
+
+  # 4. Very high risk band
+  - name: very high
+    options:
+      data:
+        assessment:
+          overallRisk: VERY HIGH
+
+  # 5. Unknown — assessment present but overallRisk is null
+  - name: unknown
+    options:
+      data:
+        assessment:
+          overallRisk: null
+
+  # 6. No assessment — the badge renders nothing
+  - name: no assessment
+    options:
+      data:
+        assessment: null
+
+  # 7. Underscore band — normalised for display (VERY_HIGH → VERY HIGH)
+  - name: very high with underscore
+    options:
+      data:
+        assessment:
+          overallRisk: VERY_HIGH
