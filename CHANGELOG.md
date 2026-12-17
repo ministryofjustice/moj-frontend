@@ -1,3 +1,10 @@
+# [13.1.0](https://github.com/ministryofjustice/moj-frontend/compare/v13.0.1...v13.1.0) (2026-12-17)
+
+
+### Features
+
+* update the thumbnail image and bump pkg version for release ([#2911](https://github.com/ministryofjustice/moj-frontend/issues/2911)) ([2881504](https://github.com/ministryofjustice/moj-frontend/commit/28815043c154d327d133d95ee6e37063ffa2ac68))
+
 ## [13.0.1](https://github.com/ministryofjustice/moj-frontend/compare/v13.0.0...v13.0.1) (2026-12-11)
 
 
