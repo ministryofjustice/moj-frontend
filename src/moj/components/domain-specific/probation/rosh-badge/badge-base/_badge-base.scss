@@ -27,27 +27,26 @@ $default-colour__text: govuk-colour("black");
 
   & .arns-badge-base__type_and_level {
     @include govuk-font(19, "regular");
-    color: $text-colour;
-
     padding: 2px 5px;
+    color: $text-colour;
   }
 
   & .arns-badge-base__score {
     @include govuk-font(19, "bold");
     color: govuk-colour("black");
 
-    background-color: $secondary-colour;
+    padding: 2px;
     border-left: 2px solid $primary-colour;
+    background-color: $secondary-colour;
 
-    padding: 2px 2px;
     align-content: center;
   }
 
   & .arns-badge-base__static_or_dynamic {
     @include govuk-font(19, "regular");
     color: #282d30;
-    background-color: #cecece;
     border-left: 2px solid $primary-colour;
+    background-color: #cecece;
     align-content: center;
   }
 
