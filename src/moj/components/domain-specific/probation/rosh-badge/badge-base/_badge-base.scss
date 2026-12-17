@@ -1,0 +1,81 @@
+@use "../../../../../vendor/govuk-frontend" as *;
+
+$very-high-score-colour: #942514;
+$very-high-score-colour--light: #ffac9f;
+// stylelint-disable-next-line scss/dollar-variable-pattern
+$very-high-score-colour__text: #711a0d;
+$high-score-colour: #d4351c;
+$high-score-colour--light: #f6d7d2;
+// stylelint-disable-next-line scss/dollar-variable-pattern
+$high-score-colour__text: #942514;
+$medium-score-colour: #f47738;
+$medium-score-colour--light: #f9e8bd;
+// stylelint-disable-next-line scss/dollar-variable-pattern
+$medium-score-colour__text: #a34e00;
+$low-score-colour: #85994b;
+$low-score-colour--light: #dee9bd;
+// stylelint-disable-next-line scss/dollar-variable-pattern
+$low-score-colour__text: #485b10;
+$default-colour: govuk-colour("black", $variant: "tint-80");
+$default-colour--light: govuk-colour("black", $variant: "tint-95");
+// stylelint-disable-next-line scss/dollar-variable-pattern
+$default-colour__text: govuk-colour("black");
+
+@mixin arns-badge-base-base($primary-colour, $secondary-colour, $text-colour) {
+  display: inline-flex;
+  outline: 2px solid $primary-colour;
+
+  & .arns-badge-base__type_and_level {
+    @include govuk-font(19, "regular");
+    color: $text-colour;
+
+    padding: 2px 5px;
+  }
+
+  & .arns-badge-base__score {
+    @include govuk-font(19, "bold");
+    color: govuk-colour("black");
+
+    background-color: $secondary-colour;
+    border-left: 2px solid $primary-colour;
+
+    padding: 2px 2px;
+    align-content: center;
+  }
+
+  & .arns-badge-base__static_or_dynamic {
+    @include govuk-font(19, "regular");
+    color: #282d30;
+    background-color: #cecece;
+    border-left: 2px solid $primary-colour;
+    align-content: center;
+  }
+
+  & .arns-predictor-badge__govuk-tag-sizing {
+    padding: 2px;
+  }
+}
+
+.arns-badge-base--very-high {
+  @include arns-badge-base-base(
+    $very-high-score-colour,
+    $very-high-score-colour--light,
+    $very-high-score-colour__text
+  );
+}
+
+.arns-badge-base--high {
+  @include arns-badge-base-base($high-score-colour, $high-score-colour--light, $high-score-colour__text);
+}
+
+.arns-badge-base--medium {
+  @include arns-badge-base-base($medium-score-colour, $medium-score-colour--light, $medium-score-colour__text);
+}
+
+.arns-badge-base--low {
+  @include arns-badge-base-base($low-score-colour, $low-score-colour--light, $low-score-colour__text);
+}
+
+.arns-badge-base--default {
+  @include arns-badge-base-base($default-colour, $default-colour--light, $default-colour__text);
+}
