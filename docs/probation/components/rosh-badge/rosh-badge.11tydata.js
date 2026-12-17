@@ -5,5 +5,5 @@ export default {
     'https://github.com/ministryofjustice/moj-frontend/discussions/1948',
   tabCollection: 'rosh-badge',
   tab_warning: 'Before using this component in production, check the **"How to use it in production"** section of this page.',
-  blockTitle: 'Risk of serious harm badge'
+  blockTitle: 'ROSH (risk of serious harm) badge'
 }
