@@ -11,7 +11,7 @@ eleventyComputed:
 
 ### ROSH (risk of serious harm) badges in a table
 
-<p><img src="{{ 'assets/images/rosh-badge-in-table.png' | rev | url }}" alt="An MOJ webpage showing people's names in the left-hand column of a table, and ROSH badges in the right-hand column."></p>
+<p><img src="{{ 'assets/images/rosh-badge-in-table.png' | rev | url }}" alt="A list of people's names in the left-hand column of a table, and ROSH badges in the right-hand column."></p>
 
 ### ROSH badge in the MPOP person panel 
 
