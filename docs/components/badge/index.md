@@ -19,6 +19,8 @@ In HMPPS digital services, you should only use the badge to show risk informatio
 
 There's also the [GOV.UK tag component](https://design-system.service.gov.uk/components/tag/).
 
+The [ROSH badge](probation/components/rosh-badge/_how-to-use.md) is a variant of the badge component used to display a person's risk of serious harm band in probation and prison services.
+
 ## How to use
 
 The default, neutral badge is blue. Alternative styles are also available, for example, green and red.

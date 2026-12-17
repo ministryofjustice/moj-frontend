@@ -28,3 +28,7 @@ The 'Account' text links to the 'Your account details' page on HMPPS Auth.
 
 The [Probation Digital Services GitHub repository](https://github.com/ministryofjustice/hmpps-probation-frontend-component-api) contains a readme file with instructions on how to implement the component in your service.
 
+## Arguments
+
+{% include "docs/probation/components/pds-header/_arguments.md" %}
+
