@@ -19,5 +19,5 @@ eleventyComputed:
 
 ### ROSH badge showing an error retrieving risk of serious harm data
 
-<p><img src="{{ 'assets/images/rosh-badge-in-table.png' | rev | url }}" alt="A card component with the heading 'Risk and criminogenic needs' and a ROSH badge displaying the word 'error'."></p>
+<p><img src="{{ 'assets/images/rosh-badge-error.png' | rev | url }}" alt="A card component with the heading 'Risk and criminogenic needs' and a ROSH badge displaying the word 'error'."></p>
 
