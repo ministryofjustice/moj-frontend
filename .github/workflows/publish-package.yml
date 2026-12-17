@@ -30,7 +30,23 @@ jobs:
         run: npm install -g npm@latest
       - run: npm run setup
       - name: Get next version
-        run: npm run ci:dryrun
+        run: |
+          CI=true DEBUG=semantic-release:* node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs'
+          import semanticRelease from 'semantic-release'
+
+          try {
+            const result = await semanticRelease({ dryRun: true, ci: false })
+            const version = result?.nextRelease?.version
+            const message = version
+              ? `Next version: **${version}**`
+              : 'No new version was calculated.'
+            appendFileSync(process.env.GITHUB_STEP_SUMMARY, `# Package release\n\n${message}\n`)
+          } catch (error) {
+            appendFileSync(process.env.GITHUB_STEP_SUMMARY, '# Package release\n\nVersion calculation failed.\n')
+            throw error
+          }
+          NODE
         env:
           GITHUB_TOKEN: ${{ secrets.GH_ADMIN_TOKEN }}
       - run: npm run build:package
