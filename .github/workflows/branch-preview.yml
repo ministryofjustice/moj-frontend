@@ -3,6 +3,7 @@
 # present, the preview will include the experimental contributions app.
 # Removing the `preview: contributions` label redeploys the static preview;
 # Removing any other labels does not trigger a deploy.
+# Removing preview: active is handled by the separate cleanup workflow.
 name: Deploy a tagged PR for preview
 
 on:
@@ -17,7 +18,14 @@ env:
 
 jobs:
   push-to-preview:
-    if: "${{ github.event.action != 'unlabeled' || github.event.label.name == 'preview: contributions' }}"
+    if: >-
+      github.event.pull_request.state == 'open' &&
+      (contains(github.event.pull_request.labels.*.name, 'preview: request') ||
+       contains(github.event.pull_request.labels.*.name, 'preview: active 👀')) &&
+      ((github.event.action != 'labeled' && github.event.action != 'unlabeled') ||
+       (github.event.action == 'labeled' &&
+        contains(fromJSON('["preview: request", "preview: active 👀", "preview: contributions"]'), github.event.label.name)) ||
+       (github.event.action == 'unlabeled' && github.event.label.name == 'preview: contributions'))
     concurrency:
       group: preview-pr-${{ github.event.pull_request.number }}
       cancel-in-progress: true
@@ -31,6 +39,13 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Recheck preview labels before deploying
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          SHOULD_DEPLOY=$(gh pr view "${PR_NUMBER}" --json state,labels --jq '.state == "OPEN" and any(.labels[]; .name == "preview: request" or .name == "preview: active 👀")')
+          echo "SHOULD_DEPLOY=${SHOULD_DEPLOY}" >> "$GITHUB_ENV"
       - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         if: env.SHOULD_DEPLOY == 'true'
         with:
