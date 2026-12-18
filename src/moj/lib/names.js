@@ -26,16 +26,37 @@ function kebabCaseToCamelCase(value) {
 }
 
 /**
+ * Domain-specific probation macros keep their PDS/ARNS names rather than the
+ * standard `moj` prefix.
+ *
+ * @type {Record<string, string>}
+ */
+const domainSpecificMacroNames = {
+  'domain-specific/probation/header': 'pdsHeader',
+  'domain-specific/probation/footer': 'pdsFooter',
+  'domain-specific/probation/rosh-badge': 'roshBadge'
+}
+
+/**
  * Convert component name to macro name
  *
  * Component names are kebab-cased (button, date-input), whilst macro names have
- * a `govuk` prefix and are camel cased (govukButton, govukDateInput).
+ * a `moj` prefix and are camel cased (mojButton, mojDateInput). Nested
+ * component paths use the leaf name, unless a domain-specific override applies.
  *
  * @param {string} componentName - A kebab-cased component name
  * @returns {string} The name of its corresponding Nunjucks macro
  */
 function componentNameToMacroName(componentName) {
-  return kebabCaseToCamelCase(`moj-${componentName}`)
+  if (domainSpecificMacroNames[componentName]) {
+    return domainSpecificMacroNames[componentName]
+  }
+
+  const leafName = componentName.includes('/')
+    ? componentName.slice(componentName.lastIndexOf('/') + 1)
+    : componentName
+
+  return kebabCaseToCamelCase(`moj-${leafName}`)
 }
 
 export { componentNameToMacroName }

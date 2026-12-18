@@ -1,5 +1,20 @@
 # How to write GitHub Actions
 
+## Inactive PR previews
+
+The `Clean up inactive PR previews` workflow runs daily at 04:23 UTC, or can be
+run manually. It deletes previews after six days without a new branch commit or
+`preview: request` label event. A newer `preview: active 👀` label event also
+protects a newly deployed preview. GitHub may delay scheduled runs.
+
+Only open PRs with `preview: active 👀` are considered. Each preview's activity is
+checked again after waiting for any deployment. Resources are deleted before
+the active label is removed, so failed cleanups can be retried. Production and
+manual branch previews are unaffected.
+
+To restore an expired preview, add `preview: request` to the PR. This redeploys
+the preview and resets its inactivity timer, even when the branch has old commits.
+
 ## Install the VS Code extension
 
 If you're using Visual Studio Code, install the GitHub Actions workflow extension: https://marketplace.visualstudio.com/items?itemName=github.vscode-github-actions

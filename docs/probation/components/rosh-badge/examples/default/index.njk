@@ -1,0 +1,55 @@
+---
+layout: layouts/example.njk
+title: ROSH badge (example)
+redirect_from: examples/probation/rosh-badge-multiple
+---
+
+{%- from "moj/components/domain-specific/probation/rosh-badge/macro.njk" import roshBadge -%}
+
+<div style="margin: 15px 0">
+{{
+  roshBadge({
+    data: {
+      assessment: {
+        overallRisk: 'LOW'
+      }
+    }
+  })
+}}
+</div>
+
+<div style="margin: 15px 0">
+{{
+  roshBadge({
+    data: {
+      assessment: {
+        overallRisk: 'MEDIUM'
+      }
+    }
+  })
+}}
+</div>
+
+<div style="margin: 15px 0">
+{{
+  roshBadge({
+    data: {
+      assessment: {
+        overallRisk: 'HIGH'
+      }
+    }
+  })
+}}
+</div>
+
+<div style="margin: 15px 0">
+{{
+  roshBadge({
+    data: {
+      assessment: {
+        overallRisk: 'VERY HIGH'
+      }
+    }
+  })
+}}
+</div>

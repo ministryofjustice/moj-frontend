@@ -1,5 +1,5 @@
 module.exports = function (string) {
-  const acronyms = ['pds', 'moj']
+  const acronyms = ['pds', 'moj', 'rosh']
 
   let output = String(string)
 

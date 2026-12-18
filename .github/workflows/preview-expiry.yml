@@ -1,0 +1,83 @@
+# Runs daily at 04:23 UTC, or manually, to expire inactive PR previews.
+# Only open PRs with the preview: active label are considered. Activity is the
+# latest commit author/committer date or preview request/active label addition.
+# The six-day threshold is defined in bin/preview-expiry.js.
+#
+# Each preview shares a concurrency group with its deployment workflow and is
+# checked again before cleanup. Resources are deleted before removing the active
+# label, so failures retain the label for a later retry.
+# Add preview: request to restore a preview and reset its inactivity timer.
+# Production and manual branch previews are not affected.
+name: Clean up inactive PR previews
+
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+
+env:
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  find-expired:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      prs: ${{ steps.expired.outputs.prs }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Find previews inactive for six days
+        id: expired
+        run: node bin/preview-expiry.js
+
+  cleanup:
+    needs: find-expired
+    if: needs.find-expired.outputs.prs != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pr: ${{ fromJSON(needs.find-expired.outputs.prs) }}
+    concurrency:
+      group: preview-pr-${{ matrix.pr }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      PR_NUMBER: ${{ matrix.pr }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Recheck expiry after waiting for any preview deployment
+        id: expiry
+        run: node bin/preview-expiry.js check
+      - name: Delete expired preview resources
+        if: steps.expiry.outputs.expired == 'true'
+        env:
+          KUBE_CERT: ${{ secrets.KUBE_CERT }}
+          KUBE_TOKEN: ${{ secrets.KUBE_TOKEN }}
+          KUBE_CLUSTER: ${{ secrets.KUBE_CLUSTER }}
+          KUBE_NAMESPACE: ${{ secrets.KUBE_NAMESPACE }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' "${KUBE_CERT}" > ca.crt
+          kubectl config set-cluster "${KUBE_CLUSTER}" --certificate-authority=./ca.crt --server="https://${KUBE_CLUSTER}"
+          kubectl config set-credentials deploy-user --token="${KUBE_TOKEN}"
+          kubectl config set-context "${KUBE_CLUSTER}" --cluster="${KUBE_CLUSTER}" --user=deploy-user --namespace="${KUBE_NAMESPACE}"
+          kubectl config use-context "${KUBE_CLUSTER}"
+          kubectl -n "${KUBE_NAMESPACE}" delete deployment "moj-frontend-pr-${PR_NUMBER}" --ignore-not-found
+          kubectl -n "${KUBE_NAMESPACE}" delete service "moj-frontend-service-pr-${PR_NUMBER}" "express-app-pr-${PR_NUMBER}" --ignore-not-found
+          kubectl -n "${KUBE_NAMESPACE}" delete ingress "moj-frontend-ingress-pr-${PR_NUMBER}" --ignore-not-found
+      - name: Remove active label after successful cleanup
+        if: steps.expiry.outputs.expired == 'true'
+        run: |
+          gh pr edit "${PR_NUMBER}" --remove-label "preview: active 👀"
+          echo "Removed expired preview for PR #${PR_NUMBER}. Add preview: request to redeploy." >> "$GITHUB_STEP_SUMMARY"
