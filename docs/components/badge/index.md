@@ -17,9 +17,11 @@ In HMPPS digital services, you should only use the badge to show risk informatio
 
 ### Similar or linked components
 
-There's also the [GOV.UK tag component](https://design-system.service.gov.uk/components/tag/).
+There’s also the:
 
-The [ROSH (risk of serious harm) badge](https://design-patterns.service.justice.gov.uk/probation/components/rosh-badge/) is a variant of the badge component used to display a person's risk of serious harm band in probation and prison services.
+- [GOV.UK tag component](https://design-system.service.gov.uk/components/tag/)
+
+- [ROSH (risk of serious harm) badge](https://design-patterns.service.justice.gov.uk/probation/components/rosh-badge/), a variant of the badge component used to display a person’s ROSH band in probation and prison services
 
 ## How to use
 
