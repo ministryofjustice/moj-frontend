@@ -16,6 +16,22 @@ examples:
       label:
         text: Appointment date
 
+  - name: with autocomplete
+    options:
+      id: appointment-date
+      name: appointment-date
+      autocomplete: bday
+      label:
+        text: Appointment date
+
+  - name: with autocomplete removed
+    options:
+      id: appointment-date
+      name: appointment-date
+      autocomplete: false
+      label:
+        text: Appointment date
+
   - name: with error
     options:
       id: appointment-date

@@ -1,7 +1,7 @@
 const path = require('path')
 
 const { test, expect } = require('@playwright/test')
-const { compile } = require('sass-embedded')
+const { compile, NodePackageImporter } = require('sass-embedded')
 
 const { bundleComponent } = require('../../lib/bundle.js')
 const { render, getExamples } = require('../../lib/components.js')
@@ -34,7 +34,7 @@ test.describe('add another', () => {
       'AddAnother'
     )
     componentStyles = compile(path.join(__dirname, '_add-another.scss'), {
-      loadPaths: [path.join(__dirname, '../../../../node_modules')],
+      importers: [new NodePackageImporter()],
       quietDeps: true
     }).css
   })

@@ -1,0 +1,15 @@
+---
+layout: layouts/example.njk
+title: ROSH badge (example)
+redirect_from: examples/probation/rosh-badge-low
+---
+
+{%- from "moj/components/domain-specific/probation/rosh-badge/macro.njk" import roshBadge -%}
+
+{{ roshBadge({
+  data: {
+    assessment: {
+      overallRisk: 'LOW'
+    }
+  }
+}) }}

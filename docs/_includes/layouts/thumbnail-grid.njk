@@ -23,11 +23,12 @@
           {# don't include 'all moj components' entry #}
           {% if item.url not in ['/components/', '/probation/components']%}
             {% set imgName = item.title|lower|replace(" ", "-") %}
+            {% set imagePath = "assets/images/thumbs/thumb-" + imgName + ".png" %}
             {% call card({
               title: item.title,
               headingFirst: true,
               classes: "buildingblock-card",
-              imageSrc: "/assets/images/thumbs/thumb-" + imgName + ".png",
+              imageSrc: imagePath | rev | url,
               imageClasses: 'app-card__image--with-border'
             }) %}
               <p>{{ item.lede }}</p>

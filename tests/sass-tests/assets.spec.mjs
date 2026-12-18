@@ -1,11 +1,12 @@
 import path from 'path'
 import { pathToFileURL } from 'url'
 
-import { compileString } from 'sass-embedded'
+import { compileString, NodePackageImporter } from 'sass-embedded'
 
-function compile(source) {
+function compile(source, loadPaths = []) {
   return compileString(source, {
-    loadPaths: ['node_modules'],
+    importers: [new NodePackageImporter()],
+    loadPaths,
     url: pathToFileURL(
       path.join(process.cwd(), 'tests/sass-tests/fixture.scss')
     ),
@@ -17,7 +18,7 @@ describe('MOJ asset settings', () => {
   test('defaults to the GOV.UK assets path', () => {
     const css = compile(`
       @use "../../src/moj/all" as moj;
-      @use "govuk-frontend/dist/govuk/base" as govuk;
+      @use "pkg:govuk-frontend/base" as govuk;
 
       .result {
         --govuk-assets-path: #{govuk.$govuk-assets-path};
@@ -33,7 +34,7 @@ describe('MOJ asset settings', () => {
     'inherits GOV.UK assets configuration applied with @%s',
     (rule) => {
       const css = compile(`
-        @${rule} "govuk-frontend/dist/govuk" with (
+        @${rule} "pkg:govuk-frontend" with (
           $govuk-assets-path: "/application-assets/"
         );
 
@@ -48,11 +49,29 @@ describe('MOJ asset settings', () => {
     }
   )
 
+  test('inherits configuration from a GOV.UK load-path import', () => {
+    const css = compile(
+      `
+        @use "govuk-frontend/dist/govuk" with (
+          $govuk-assets-path: "/application-assets/"
+        );
+        @use "../../src/moj/all" as moj;
+
+        .result {
+          --moj-assets-path: #{moj.$moj-assets-path};
+        }
+      `,
+      ['node_modules']
+    )
+
+    expect(css).toContain('--moj-assets-path: /application-assets/')
+  })
+
   test.each(['use', 'forward'])(
     'allows the MOJ assets path to override the GOV.UK value with @%s',
     (rule) => {
       const css = compile(`
-      @${rule} "govuk-frontend/dist/govuk" with (
+      @${rule} "pkg:govuk-frontend" with (
         $govuk-assets-path: "/application-assets/"
       );
 

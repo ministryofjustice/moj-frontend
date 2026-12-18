@@ -44,7 +44,7 @@ attribute normalisation #}
       id: params.id,
       name: params.name,
       value: params.value,
-      autocomplete: "off",
+      autocomplete: params.autocomplete if params.autocomplete !== undefined else "off",
       formGroup: params.formGroup,
       label: params.label,
       hint: params.hint,
