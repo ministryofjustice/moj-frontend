@@ -53,6 +53,6 @@ We aim to support [users who adjust or override the colours of websites they vis
 
 ### Further reading
 
-- [Running the documentation site locally](https://design-patterns.service.justice.gov.uk/get-started/running-the-docs-site/)
+- [Running the documentation site locally](./readme/running-the-docs-site-locally.md)
 - [Component principles](https://github.com/alphagov/govuk_publishing_components/blob/master/docs/component_principles.md)
 - [Component conventions](https://github.com/alphagov/govuk_publishing_components/blob/master/docs/component_conventions.md)
