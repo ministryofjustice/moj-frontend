@@ -1,8 +1,12 @@
+# Closing a PR or removing preview: active tears down its entire preview,
+# including optional Express/ClamAV containers and the Express service.
+# Cleanup shares the deployment/expiry concurrency group and is idempotent.
+# Recheck labels first so a delayed event cannot remove a newly requested preview.
 name: Cleanup branch preview
 
 on:
   pull_request_target:
-    types: [closed]
+    types: [closed, unlabeled]
 
 env:
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -12,14 +16,26 @@ env:
 
 jobs:
   cleanup-preview:
+    if: "${{ (github.event.action == 'closed' && contains(github.event.pull_request.labels.*.name, 'preview: active 👀')) || (github.event.action == 'unlabeled' && github.event.label.name == 'preview: active 👀') }}"
+    concurrency:
+      group: preview-pr-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     env:
-      SHOULD_CLEANUP: "${{ contains(github.event.pull_request.labels.*.name, 'preview: active 👀') }}"
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     permissions:
       id-token: write
       contents: read
       pull-requests: write
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Recheck whether the preview should be removed
+        id: preview
+        run: node bin/preview-cleanup.js
       - run: |
           if [[ "${SHOULD_CLEANUP}" == 'true' ]]; then
             set -euo pipefail
@@ -28,24 +44,23 @@ jobs:
             kubectl config set-credentials deploy-user --token="${KUBE_TOKEN}"
             kubectl config set-context "${KUBE_CLUSTER}" --cluster="${KUBE_CLUSTER}" --user=deploy-user --namespace="${KUBE_NAMESPACE}"
             kubectl config use-context "${KUBE_CLUSTER}"
-            kubectl delete deployment "moj-frontend-pr-${PR_NUMBER}" -n "${KUBE_NAMESPACE}"
-            kubectl delete service "moj-frontend-service-pr-${PR_NUMBER}" -n "${KUBE_NAMESPACE}"
+            kubectl delete deployment "moj-frontend-pr-${PR_NUMBER}" -n "${KUBE_NAMESPACE}" --ignore-not-found
+            kubectl delete service "moj-frontend-service-pr-${PR_NUMBER}" -n "${KUBE_NAMESPACE}" --ignore-not-found
             kubectl delete service "express-app-pr-${PR_NUMBER}" -n "${KUBE_NAMESPACE}" --ignore-not-found
-            kubectl delete ingress "moj-frontend-ingress-pr-${PR_NUMBER}" -n "${KUBE_NAMESPACE}"
+            kubectl delete ingress "moj-frontend-ingress-pr-${PR_NUMBER}" -n "${KUBE_NAMESPACE}" --ignore-not-found
           else
-            echo 'Preview cleanup skipped: the pull request has no active preview label.'
+            echo 'Preview cleanup skipped: the preview has been restored or requested again.'
           fi
         env:
           KUBE_CERT: ${{ secrets.KUBE_CERT }}
           KUBE_TOKEN: ${{ secrets.KUBE_TOKEN }}
           KUBE_CLUSTER: ${{ secrets.KUBE_CLUSTER }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: "Remove preview: active label"
-        if: env.SHOULD_CLEANUP == 'true'
-        env:
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: 'gh pr edit "${PR_NUMBER}" --remove-label "preview: active 👀"'
+          SHOULD_CLEANUP: ${{ steps.preview.outputs.cleanup }}
+      - name: Remove preview deployment labels after successful cleanup
+        if: steps.preview.outputs.cleanup == 'true'
+        run: |
+          gh pr edit "${PR_NUMBER}" --remove-label "preview: active 👀" --remove-label "preview: request"
+          echo "Removed preview for PR #${PR_NUMBER}. Add preview: request to redeploy." >> "$GITHUB_STEP_SUMMARY"
       - name: Report skipped preview cleanup
-        if: env.SHOULD_CLEANUP != 'true'
-        run: echo 'Preview cleanup not required; no active preview label was found.' >> "$GITHUB_STEP_SUMMARY"
+        if: steps.preview.outputs.cleanup != 'true'
+        run: echo 'Preview cleanup skipped; current PR state no longer requires cleanup.' >> "$GITHUB_STEP_SUMMARY"
