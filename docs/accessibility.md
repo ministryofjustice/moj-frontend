@@ -27,7 +27,9 @@ Email [design-system@justice.gov.uk](mailto:design-system@justice.gov.uk) and we
 
 ## Enforcement procedure
 
-The Equality and Human Rights Commission (EHRC) is responsible for enforcing the Public Sector Bodies (Websites and Mobile Applications) (No. 2) Accessibility Regulations 2018 (the ‘accessibility regulations’). If you’re not happy with how we respond to your complaint, contact the [Equality Advisory and Support Service (EASS)](https://www.equalityadvisoryservice.com/).
+The Equality and Human Rights Commission (EHRC) is responsible for enforcing the Public Sector Bodies (Websites and Mobile Applications) (No. 2) Accessibility Regulations 2018 (the ‘accessibility regulations’). 
+
+If you’re not happy with how we respond to your complaint, contact the [Equality Advisory and Support Service (EASS)](https://www.equalityadvisoryservice.com/).
 
 ## Technical information about this website’s accessibility
 
@@ -37,12 +39,30 @@ Justice Digital is committed to making its website accessible, in accordance wit
 
 The website has been tested against the Web Content Accessibility Guidelines (WCAG) 2.2 AA standard.
 
-This website is fully compliant with the [Web Content Accessibility Guidelines version 2.2](https://www.w3.org/TR/WCAG22/) AA standard.
+This website is partially compliant with the [Web Content Accessibility Guidelines version 2.2](https://www.w3.org/TR/WCAG22/) AA standard.
+
+## Non-accessible content
+
+The content listed below is non-accessible for the following reasons.
+
+### Non-compliance with the accessibility regulations
+
+2 navigation landmarks have the same accessible name. This fails WCAG 2.2 Success Criterion 1.3.1 (Info and Relationships).
+
+The copyright symbol in the footer is read out by some screen readers and does not need to be. This fails WCAG 2.2 Success Criterion 1.1.1 (Non-text Content) and 1.3.1 (Info and Relationships).  
+
+There are 2 consecutive 'Skip to main content' links in the homepage header. This fails WCAG 2.2 Success Criterion 2.4.1 (Bypass Blocks). 
+
+Users cannot reset column sorting on the sortable table on the [content style guide updates page](https://design-patterns.service.justice.gov.uk/content-standards/style-guide-updates/).
+
+The [sitemap](/sitemap/) does not include a link to the [content style guide updates page](/content-standards/style-guide-updates/). This fails WCAG 2.2 Success Criterion 2.4.5 (Multiple Ways). 
+
+We plan to fix these issues by February 2027. 
 
 ## Preparation of this accessibility statement
 
-This statement was prepared on 16 August 2022. It was last reviewed on 2 July 2026.
+This statement was prepared on 16 August 2022. It was last reviewed on 7 December 2026.
 
-This website was last tested on 14 July 2025 against the WCAG 2.2 AA standard.
+This website was last tested between 21 October and 6 November against the WCAG 2.2 AA standard.
 
 The test was carried out by the MOJ Accessibility team. The most viewed pages were tested using automated testing tools by our website team.
