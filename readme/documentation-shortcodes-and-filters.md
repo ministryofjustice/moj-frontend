@@ -15,11 +15,11 @@ Single shortcodes do not wrap content:
 | `version` | None | Outputs the current version from `package/package.json`. |
 | `example` | Named parameters described below | Renders an interactive example and its available source-code tabs. |
 
-Use `example` with a template path relative to the page when `colocated` is
-true; otherwise the path is relative to `docs/`:
+Use `example` with a template path relative to the page. The example directory
+is beside the page and contains `index.njk`:
 
 ```njk
-{% example template="examples/default", colocated=true, height=540 %}
+{% example template="examples/default", height=540 %}
 ```
 
 Its supported parameters are:
@@ -27,14 +27,13 @@ Its supported parameters are:
 | Parameter | Purpose |
 | --- | --- |
 | `template` | Required path to the example directory, which must contain `index.njk`. |
-| `colocated` | When true, resolves the template and optional `_arguments.md` beside the current page. Otherwise resolves from `docs/` and looks for shared arguments under `docs/_includes/arguments/`. |
 | `height` | Height of the rendered example iframe. |
 | `showTab` | Selects the initially shown source tab, such as `html` or `nunjucks`. |
 | `figmaTabContent` | Optional content for the Figma tab. |
 
 The example's `index.njk` frontmatter supplies its `title`; `figma_link` can
-come from the example frontmatter or, for colocated examples, the containing
-page's data. An adjacent `script.js` is included when present.
+come from the containing page's data. An adjacent `script.js` is included when
+present.
 
 Paired shortcodes wrap their body content:
 

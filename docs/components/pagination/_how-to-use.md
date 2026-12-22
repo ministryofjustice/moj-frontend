@@ -25,19 +25,19 @@ You can choose how to display the results using 1 of the 4 result count variants
 
 #### Results range for the current page, and total results
 
-{% example template="examples/results-range-and-total", colocated=true, height=125 %}
+{% example template="examples/results-range-and-total", height=125 %}
 
 #### Results range for the current page
 
-{% example template="examples/results-range", colocated=true, height=125 %}
+{% example template="examples/results-range", height=125 %}
 
 #### Total results
 
-{% example template="examples/results-total", colocated=true, height=125 %}
+{% example template="examples/results-total", height=125 %}
 
 #### Current and total pages
 
-{% example template="examples/results-pages", colocated=true, height=125 %}
+{% example template="examples/results-pages", height=125 %}
 
 
 When choosing a variant consider:

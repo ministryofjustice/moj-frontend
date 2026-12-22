@@ -5,7 +5,7 @@ statusDate: June 2021
 lede: "Use the page header actions component for certain actions."
 ---
 
-{% example template="examples/default", colocated=true, height=150 %}
+{% example template="examples/default", height=150 %}
 
 ## When to use
 

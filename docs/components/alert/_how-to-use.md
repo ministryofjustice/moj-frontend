@@ -27,7 +27,7 @@ The alert content needs to make sense on its own. This ensures that the message 
 
 ### Dismissing the alert
 
-{% example template="examples/dismissible", colocated="true", height=150 %}
+{% example template="examples/dismissible", height=150 %}
 
 The alert can stay on the page (be persistent) or be dismissed by the user. Dismissing it helps users to manage tasks and keep their interfaces clear. It's particularly helpful for the success alert, where there's nothing more for the user to do.
 

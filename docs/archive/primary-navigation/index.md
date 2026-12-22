@@ -13,7 +13,7 @@ If you're using the primary navigation component you need to switch all instance
 
 {% endbanner %}
 
-{% example template="examples/default", colocated=true, height=150 %}
+{% example template="examples/default", height=150 %}
 
 ## When to use
 
@@ -37,7 +37,7 @@ You can use the [notification badge component](/components/notification-badge/) 
 
 If your service can search anything, use an inline search form.
 
-{% example template="examples/inline-search", colocated=true, height=180 %}
+{% example template="examples/inline-search", height=180 %}
 
 ### Toggle search
 
@@ -45,4 +45,4 @@ If your service can only search for certain things, use a toggle search form.
 
 You must tell users what they are searching for in the form hint text, and how they can search using the `data-toggle-button.text` attribute.
 
-{% example template="examples/toggle-search", colocated=true, height=250 %}
+{% example template="examples/toggle-search", height=250 %}

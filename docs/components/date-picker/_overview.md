@@ -6,7 +6,7 @@ permalink: false
 eleventyComputed:
   override:eleventyNavigation: {}
 ---
-{% example template="examples/default", colocated="true", height=590 %}
+{% example template="examples/default", height=590 %}
 
 ## Overview
 
