@@ -30,17 +30,17 @@ Placing the menu on the right may stop it from obscuring other items on the scre
 
 ### Left-aligned menu items
 
-{% example template="examples/left-aligned", colocated="true", height=275 %}
+{% example template="examples/left-aligned", height=275 %}
 
 ### Right-aligned menu items
 
-{% example template="examples/right-aligned", colocated="true", height=275 %}
+{% example template="examples/right-aligned", height=275 %}
 
 ### Grouping buttons
 
 You can add a button menu alongside a link or GOV.UK button. This code has correct spacing and creates a better user experience for people on mobile devices.
 
-{% example template="examples/grouped", colocated="true", height=275 %}
+{% example template="examples/grouped", height=275 %}
 
 ### Button colour
 

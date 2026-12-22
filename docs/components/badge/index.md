@@ -5,7 +5,7 @@ statusDate: June 2021
 lede: "Use the badge component to highlight small details like an urgent case."
 ---
 
-{% example template="examples/default", colocated="true", height=125 %}
+{% example template="examples/default", height=125 %}
 
 ## When to use
 
@@ -26,9 +26,9 @@ There’s also the:
 
 The default, neutral badge is blue. Alternative styles are also available, for example, green and red.
 
-{% example template="examples/complete", colocated="true", height=125 %}
+{% example template="examples/complete", height=125 %}
 
-{% example template="examples/urgent", colocated="true", height=125 %}
+{% example template="examples/urgent", height=125 %}
 
 ## Additional styles
 

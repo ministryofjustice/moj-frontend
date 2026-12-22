@@ -14,7 +14,7 @@ The inline (or horizontal) layout is a lean design for up to 3 fields.
 The 'Add another' component has 2 layouts - view <a href="#choosing-a-layout-tab">guidance on choosing a layout</a>.
 </div>
 
-{% example template="examples/inline-accounts", colocated="true", height=540 %}
+{% example template="examples/inline-accounts", height=540 %}
 
 1. [Create an item name](#create-an-item-name-inline)
 2. [Choose what to put in your 'add another' component](#choose-what-to-put-in-your-add-another-component-inline)
@@ -73,7 +73,7 @@ This visually hidden text is automatically added by JavaScript. If you add the t
 
 ### Write and implement error messages [#write-and-implement-error-messages-inline]
 
-{% example template="examples/inline-errors", colocated="true", height=540 %}
+{% example template="examples/inline-errors", height=540 %}
 
 Errors are shown with:
 

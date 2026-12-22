@@ -6,7 +6,7 @@ permalink: false
 eleventyComputed:
   override:eleventyNavigation: false
 ---
-{% example template="examples/default", colocated="true", height=540 %}
+{% example template="examples/default", height=540 %}
 
 ## Overview
 
@@ -23,7 +23,7 @@ There are 4 variants of the alert:
 
 ### Information alert
 
-{% example template="examples/information", colocated="true", height=150 %}
+{% example template="examples/information", height=150 %}
 
 The information alert draws a user's attention to something important about a page or service. It has a blue border, and an information icon made up of a blue circle with a white letter 'i'.
 
@@ -47,7 +47,7 @@ Do not use this component for a serious issue or to prevent something going wron
 
 ### Success alert
 
-{% example template="examples/success", colocated="true", height=150 %}
+{% example template="examples/success", height=150 %}
 
 The success alert displays a single message after a user has completed a task. It has a green border, and a success icon made up of a green tick.
 
@@ -72,7 +72,7 @@ You may not need to display the alert if something else confirms success, for ex
 
 ### Warning alert
 
-{% example template="examples/warning", colocated="true", height=150 %}
+{% example template="examples/warning", height=150 %}
 
 The warning alert tells users about something to prevent them from making a mistake. Use it sparingly to avoid alert fatigue. It has an orange border, and a warning icon made up of an orange triangle with a white exclamation mark.
 
@@ -92,7 +92,7 @@ Do not use this component if the information is about something other than a war
 
 ### Error alert
 
-{% example template="examples/error", colocated="true", height=150 %}
+{% example template="examples/error", height=150 %}
 
 The error alert shows the user that something has gone wrong. It pauses the user without interrupting them. It can appear before or after a user input. It has a red border, and an error icon made up of a red octagon with a white 'X'.
 

@@ -5,7 +5,7 @@ statusDate: July 2022
 lede: "Break up content or actions into visually distinct groups of information."
 ---
 
-{% example template="examples/default", colocated=true, height=300 %}
+{% example template="examples/default", height=300 %}
 
 Break up content or actions into visually distinct groups of information.
 

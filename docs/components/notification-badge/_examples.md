@@ -38,20 +38,20 @@ The notification badge component can be used with other components on the MOJ an
 
 #### GOV.UK service navigation component
 
-{% example template="examples/service-nav", colocated=true, height=590 %}
+{% example template="examples/service-nav", height=590 %}
 
 #### Side navigation component
 
-{% example template="examples/side-nav", colocated=true, height=590 %}
+{% example template="examples/side-nav", height=590 %}
 
 #### Sub navigation component
 
-{% example template="examples/sub-nav", colocated=true, height=590 %}
+{% example template="examples/sub-nav", height=590 %}
 
 #### GOV.UK tabs component
 
-{% example template="examples/tabs", colocated=true, height=590 %}
+{% example template="examples/tabs", height=590 %}
 
 #### MOJ header component
 
-{% example template="examples/header", colocated=true, height=590 %}
+{% example template="examples/header", height=590 %}

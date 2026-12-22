@@ -9,6 +9,6 @@ statusAction: Documentation updated
 lede: "Use the timeline component to show a record of events in date order."
 ---
 
-{% example template="examples/default", colocated=true, height=454 %}
+{% example template="examples/default", height=454 %}
 
 
