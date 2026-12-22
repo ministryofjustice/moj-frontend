@@ -32,7 +32,7 @@ docs/components/<component-name>/
 | `<component-name>.11tydata.js` | Component data such as the Github discussion link, Figma link, display name and tab collection. |
 | `_overview.md`, `_how-to-use.md`, `_examples.md` | Content for individual documentation tabs. Each section can include Markdown, Nunjucks, examples and images. |
 | `_get-help-and-contribute.md` | Includes the standard help and contribution content. |
-| `_arguments.md` | Macro option table shown with colocated examples in the Nunjucks source tab. This file is ignored as a standalone Eleventy input and read by the example shortcode. |
+| `_arguments.md` | Macro option table shown in the Nunjucks source tab. This file is ignored as a standalone Eleventy input and read by the example shortcode. |
 | `examples/` | Live Nunjucks example pages used by the example shortcode. |
 | `examples/examples.11tydata.js` | Shared settings for example pages, including their example layout and navigation behavior. |
 
@@ -158,13 +158,12 @@ JavaScript or CSS tab to the example containing that code.
 To add a coded example to the content, use the `example` shortcode:
 
 ```njk
-{% example template="examples/default", colocated=true, height=400 %}
+{% example template="examples/default", height=400 %}
 ```
 
 | Key | Required | Purpose |
 | --- | --- | --- |
 | `template` | required | Path to the example directory, relative to the component directory. |
-| `colocated` | required | Should always be 'true' |
 | `height` | required | Height of the preview iframe in pixels. |
 | `showTab` | optional | Set to `html` or `nunjucks` to make the respective tab
 be open on page load. |
