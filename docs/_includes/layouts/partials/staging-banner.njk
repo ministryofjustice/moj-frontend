@@ -1,0 +1,22 @@
+{% if env.isStaging %}
+  <style>
+    body { border: 10px solid #d4351c; }
+    .app-staging {
+      padding: 20px;
+      text-align: center;
+      background-color: #d4351c;
+      color: white;
+      font-family: "GDS Transport",arial,sans-serif;
+    }
+    .app-staging h1,
+    .app-staging p,
+    .app-staging a {
+      color: white;
+    }
+  </style>
+  <aside class="app-staging">
+    <h1>This is a staging environment!</h1>
+    <p>This site is designed to show upcoming previews of changes to the documentation and may not reflect what's actually possible or best practices.</p>
+    <p>See <a href="https://design-patterns.service.justice.gov.uk/">the real documentation</a> for up-to-date information.</p>
+  </aside>
+{% endif %}

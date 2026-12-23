@@ -1,0 +1,32 @@
+{% from "govuk/components/cookie-banner/macro.njk" import govukCookieBanner %}
+
+{% set html %}
+  <p class="govuk-body">We’d like to use analytics cookies so we can understand how you use the service and make improvements.</p>
+{% endset %}
+
+{{ govukCookieBanner({
+  ariaLabel: "Cookies on MOJ Design System",
+  attributes: {
+    "data-module": "app-cookies"
+  },
+  classes: "govuk-cookie-banner--align-left",
+  hidden: true,
+  messages: [
+    {
+      headingText: "Cookies on MOJ Design System",
+      html: html,
+      actions: [
+        {
+          text: "Accept analytics cookies",
+          type: "button",
+          name: "accept"
+        },
+        {
+          text: "Reject analytics cookies",
+          type: "button",
+          name: "reject"
+        }
+      ]
+    }
+  ]
+}) }}
