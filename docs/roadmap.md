@@ -25,7 +25,8 @@ We released improvements to the following components, taking them from 'to be re
 - [MOJ header component](/components//moj-header/)
 - [search component](/components/search/)
 
-We've added 3 new building blocks:
+We've added 4 new building blocks:
+- [ROSH (risk of serious harm) badge component](https://design-patterns.service.justice.gov.uk/probation/components/rosh-badge/) for probation and prison services
 - [page template style for products on the Probational Delivery Service (PDS) platform](/probation/styles/pds-page-template/)
 - [spinner progress indicator component](/components/spinner-progress-indicator/)
 - [confirm an action pattern](/patterns/confirm-an-action/)
