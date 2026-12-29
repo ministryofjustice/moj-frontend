@@ -9,7 +9,7 @@ eleventyNavigation:
   order: 40
 ---
 
-<b>Last updated: 7 December 2026</b>
+<b>Last updated: 29 December 2026</b>
 
 This roadmap shows what we're working on and planning to do next. It's not fixed -- our plans might change as we learn more, respond to feedback, or adjust priorities. 
 
@@ -17,20 +17,15 @@ The roadmap is for transparency, to help with decision making, and encourage col
 
 <hr>
 
-## Releases since August 2026
+## Releases since December 2026
 
-We released improvements to the following components, taking them from 'to be reviewed' to 'official' status:
+We released improvements to the [MOJ header component](/components//moj-header/), taking it from 'to be reviewed' to 'official' status.
 
-- [scrollable pane component](/components/scrollable-pane/) 
-- [MOJ header component](/components//moj-header/)
-- [search component](/components/search/)
+We added 2 new building blocks:
+- [ROSH (risk of serious harm) badge component](/probation/components/rosh-badge/) for probation and prison services
+- [text highlights component](/components/text-highlights/) for marking up text in an accessible way  
 
-We've added 3 new building blocks:
-- [page template style for products on the Probational Delivery Service (PDS) platform](/probation/styles/pds-page-template/)
-- [spinner progress indicator component](/components/spinner-progress-indicator/)
-- [confirm an action pattern](/patterns/confirm-an-action/)
-
-We've archived the [primary navigation component](/archive/primary-navigation/). This is because the need has been met by the [GOV.UK service navigation component](https://design-system.service.gov.uk/components/service-navigation/). 
+We archived the [primary navigation component](/archive/primary-navigation/). This is because the need has been met by the [GOV.UK service navigation component](https://design-system.service.gov.uk/components/service-navigation/). 
 
 <hr>
 
@@ -39,8 +34,8 @@ We've archived the [primary navigation component](/archive/primary-navigation/).
 The team is now:
 
 - developing a component to help users identify the correct person across probation services
-- developing the [inset text (highlighted) component](/components/inset-text-highlighted/) to 'official' status
-- reviewing a new, accessible component that helps users identify text highlights   
+- bringing the [inset text (highlighted) component](/components/inset-text-highlighted/) to 'official' status
+- synthesising the discovery for the [filter component](/components/filter/)
 
 <hr>
 
@@ -48,5 +43,5 @@ The team is now:
 
 Next, the team will be:
  
-- identifying the changes needed to bring the filter component to 'official' status
-- reviewing risk components in the Probation Digital space
+- releasing a new, improved version of the [filter component](/components/filter/) -- bringing it to 'official' status  
+- adding a location element to the [PDS header component](/probation/components/pds-header/)
