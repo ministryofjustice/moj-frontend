@@ -26,7 +26,7 @@ We released improvements to the following components, taking them from 'to be re
 
 We added 2 new building blocks:
 - [ROSH (risk of serious harm) badge component](/probation/components/rosh-badge/) for probation and prison services
-- [text highlights](/components/text-highlights/) for accessible  
+- [text highlights component](/components/text-highlights/) for marking up text in an accessible way  
 
 We archived the [primary navigation component](/archive/primary-navigation/). This is because the need has been met by the [GOV.UK service navigation component](https://design-system.service.gov.uk/components/service-navigation/). 
 
