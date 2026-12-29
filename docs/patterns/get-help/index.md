@@ -5,7 +5,7 @@ statusDate: June 2021
 lede: "Help users get help from within the digital service."
 ---
 
-{% example template="examples/default", colocated=true, height=250 %}
+{% example template="examples/default", height=250 %}
 
 ## When to use
 

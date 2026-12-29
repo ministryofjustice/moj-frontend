@@ -7,7 +7,7 @@ eleventyComputed:
   override:eleventyNavigation: false
 ---
 
-{% example template="examples/default", colocated=true, height=125 %}
+{% example template="examples/default", height=125 %}
 
 ## Overview
 

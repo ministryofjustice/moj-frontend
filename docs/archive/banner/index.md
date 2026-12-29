@@ -11,7 +11,7 @@ lede: "The banner component displayed a prominent message and related actions to
 Use the [alert](/components/alert) to display a notification to users.
 {% endbanner %}
 
-{% example template="examples/default", colocated=true, height=225 %}
+{% example template="examples/default", height=225 %}
 
 ## When to use
 
@@ -33,16 +33,16 @@ It can be configured with and without icons and in different colours for success
 
 This is the default style and should be used when the user performs an action successfully.
 
-{% example template="examples/success", colocated=true, height=175 %}
+{% example template="examples/success", height=175 %}
 
 ### Warning
 
 Use this variant when you want to warn the user that something went wrong.
 
-{% example template="examples/warning", colocated=true, height=175 %}
+{% example template="examples/warning", height=175 %}
 
 ### Information
 
 Use this variant when you want to tell users some information.
 
-{% example template="examples/information", colocated=true, height=175 %}
+{% example template="examples/information", height=175 %}

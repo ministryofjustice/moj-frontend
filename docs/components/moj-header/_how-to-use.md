@@ -48,7 +48,7 @@ You can make the organisation name a link too, but you do not need to. Avoid hav
 
 #### Example of the service name in the service navigation component
 
-{% example template="examples/service-nav", colocated=true, height=590 %}
+{% example template="examples/service-nav", height=590 %}
 
 Add your service name to the [GOV.UK service navigation component](https://design-system.service.gov.uk/components/service-navigation/). You can add it to the MOJ header instead if: 
 
@@ -85,17 +85,17 @@ You might prefer to:
 
 Platform-level (or global-level) links are displayed in-line, rather than stacked. 
 
-{% example template="examples/nav", colocated=true, height=590 %}
+{% example template="examples/nav", height=590 %}
 
 #### Example of a stacked user account area
 
 If you add 3 or more items to the user account area they will stack. This is to help with spacing. 
 
-{% example template="examples/account", colocated=true, height=590 %}
+{% example template="examples/account", height=590 %}
 
 ### Using the MOJ header with the notification badge component
 
-{% example template="examples/notification-badge", colocated=true, height=590 %}
+{% example template="examples/notification-badge", height=590 %}
 
 You can view [guidance on using the MOJ header and notification badge components together](/components/notification-badge/). 
 

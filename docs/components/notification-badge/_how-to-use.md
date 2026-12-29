@@ -42,7 +42,7 @@ You can use this component on backgrounds other than white if the colour contras
 
 The notification badge goes on the right of the link that the items relate to, in the same container:
 
-{% example template="examples/link", height=81, colocated=true, showTab="html" %}
+{% example template="examples/link", height=81, showTab="html" %}
 
 Put the code `<span class="moj-notification-badge">` after the link text, on the same line. Do not add a space between them. This will keep the formatting correct.
 
@@ -100,7 +100,7 @@ The notification badge will not show unless there are items. You may want to add
 
 Example of the notification badge when there are no items:
 
-{% example template="examples/no-items", colocated=true, height=81, showTab="nunjucks" %}
+{% example template="examples/no-items", height=81, showTab="nunjucks" %}
 
 ### Using other notifications
 

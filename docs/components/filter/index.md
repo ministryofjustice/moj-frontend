@@ -5,7 +5,7 @@ statusDate: June 2021
 lede: "Use the filter component to help users filter a list of items, such as a list of cases or search results."
 ---
 
-{% example template="examples/default", colocated=true, height=1000 %}
+{% example template="examples/default", height=1000 %}
 
 ## When to use
 

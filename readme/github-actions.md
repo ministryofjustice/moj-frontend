@@ -1,5 +1,17 @@
 # How to write GitHub Actions
 
+## Manually removing a PR preview
+
+Remove `preview: active 👀` to tear down a PR preview. This deletes the deployment,
+its services and ingress, including Express and ClamAV when contributions are
+enabled. Removing only `preview: contributions` still switches an active preview
+back to the static site rather than deleting it.
+
+Cleanup cancels an in-progress deployment for the same PR and checks current
+labels before deleting resources. A newer preview request or restored active
+label prevents a delayed cleanup from deleting that preview. Successful cleanup
+also clears any older pending request. Add `preview: request` to deploy again.
+
 ## Inactive PR previews
 
 The `Clean up inactive PR previews` workflow runs daily at 04:23 UTC, or can be
@@ -11,6 +23,10 @@ Only open PRs with `preview: active 👀` are considered. Each preview's activit
 checked again after waiting for any deployment. Resources are deleted before
 the active label is removed, so failed cleanups can be retried. Production and
 manual branch previews are unaffected.
+
+Scheduled cleanup deletes resources directly before removing the label, rather
+than relying on the label-removal event (events from `GITHUB_TOKEN` do not start
+another workflow). All cleanup paths tolerate already-removed resources.
 
 To restore an expired preview, add `preview: request` to the PR. This redeploys
 the preview and resets its inactivity timer, even when the branch has old commits.

@@ -5,7 +5,7 @@ statusDate: June 2021
 lede: "Use the sortable table component to let users sort columns in ascending or descending order."
 ---
 
-{% example template="examples/default", colocated=true, height=450 %}
+{% example template="examples/default", height=450 %}
 
 ## When to use
 

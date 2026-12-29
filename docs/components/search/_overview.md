@@ -22,15 +22,15 @@ There are 2 button types. You can view [guidance on choosing a button](#how-to-u
 
 The inline layout can be used with the [GOV.UK primary or secondary button component](https://design-system.service.gov.uk/components/button/). 
 
-{% example template="examples/default", colocated=true, height=125 %}
+{% example template="examples/default", height=125 %}
 
 ### Inline layout with the icon button
 
-{% example template="examples/icon-button", colocated=true, height=125 %}
+{% example template="examples/icon-button", height=125 %}
 
 ### Stacked layout  
 
-{% example template="examples/stacked", colocated=true, height=125 %}
+{% example template="examples/stacked", height=125 %}
 
 ### When to use
 

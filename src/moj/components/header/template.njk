@@ -83,8 +83,8 @@
     </nav>
 {% endmacro %}
 
-<header class="moj-header {{ classNames }}" role="banner" {{ govukAttributes(params.attributes) }} data-module="moj-header">
-  <div class="moj-header__container {{ containerClassNames }}">
+<header class="{{ classNames | trim }}" role="banner" {{ govukAttributes(params.attributes) }} data-module="moj-header">
+  <div class="{{ containerClassNames | trim }}">
     <div class="moj-header__identity js-moj-header__wrap-reference">
       {{ mojLogo({ classes: "moj-header__logo"}) }}
       {{ _organisationLabel(params.organisationLabel) if (params.organisationLabel) }}

@@ -15,7 +15,7 @@ The 'Add another' component has 2 layouts:
 
 ### Stacked layout
 
-{% example template="examples/default", colocated="true", height=540 %}
+{% example template="examples/default", height=540 %}
 
 The stacked (or vertical) layout is the default for this component. It can be used to collect information:
 
@@ -26,7 +26,7 @@ View [how to use the stacked layout](/components/add-another/#stacked-layout-tab
 
 ### Inline layout
 
-{% example template="examples/inline-accounts", colocated="true", height=540 %}
+{% example template="examples/inline-accounts", height=540 %}
 
 The inline (or horizontal) layout is a lean design for up to 3 fields. Use this layout:
 

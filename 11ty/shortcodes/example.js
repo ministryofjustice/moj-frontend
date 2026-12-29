@@ -7,33 +7,20 @@ const beautifyHTML = require('js-beautify').html
 const nunjucksEnv = require('../config/nunjucks')
 
 module.exports = function (params) {
+  const templatePath = path.resolve(
+    this.eleventy.env.root,
+    path.dirname(this.page.inputPath),
+    params.template,
+    'index.njk'
+  )
+  const includesPath = path.resolve(this.eleventy.env.root, 'docs/_includes')
+  const argumentsAbsPath = path.resolve(
+    this.eleventy.env.root,
+    path.dirname(this.page.inputPath),
+    '_arguments.md'
+  )
+  const argumentsPath = path.relative(includesPath, argumentsAbsPath)
   let templateFile = ''
-  let templatePath
-  let argumentsPath
-  let figmaLink
-  if (params.colocated) {
-    templatePath = path.resolve(
-      this.eleventy.env.root,
-      path.dirname(this.page.inputPath),
-      params.template,
-      'index.njk'
-    )
-    const includesPath = path.resolve(this.eleventy.env.root, 'docs/_includes')
-    const argumentsAbsPath = path.resolve(
-      this.eleventy.env.root,
-      path.dirname(this.page.inputPath),
-      '_arguments.md'
-    )
-    argumentsPath = path.relative(includesPath, argumentsAbsPath)
-  } else {
-    templatePath = path.join(
-      this.eleventy.env.root,
-      this.eleventy.directories.input,
-      params.template,
-      'index.njk'
-    )
-    argumentsPath = `arguments/${this.page.fileSlug}.md`
-  }
   try {
     templateFile = fs.readFileSync(templatePath, 'utf8').trim()
   } catch {
@@ -42,11 +29,7 @@ module.exports = function (params) {
   }
   let { data, content: nunjucksCode } = matter(templateFile)
 
-  if (params.colocated) {
-    figmaLink = this.ctx.figma_link
-  } else {
-    figmaLink = data.figma_link
-  }
+  const figmaLink = this.ctx.figma_link
 
   nunjucksCode = nunjucksCode.split('<!--no include-->')[0].trim()
 

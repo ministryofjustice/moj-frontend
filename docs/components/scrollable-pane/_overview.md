@@ -7,7 +7,7 @@ eleventyComputed:
   override:eleventyNavigation: false
 ---
 
-{% example template="examples/default", colocated=true, height=470 %}
+{% example template="examples/default", height=470 %}
 
 Use the scrollable pane component for content that is unavoidably overflowing on the page. 
 

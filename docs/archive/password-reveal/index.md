@@ -11,7 +11,7 @@ lede: "The password reveal component allowed users to check their password safel
 This component was archived because the [GOV.UK password input component](https://design-system.service.gov.uk/components/password-input/) enables users to check their password safely. There’s also the [GOV.UK ‘Ask users for passwords’ pattern](https://design-system.service.gov.uk/patterns/passwords/).
 {% endbanner %}
 
-{% example template="examples/default", colocated=true, height=210 %}
+{% example template="examples/default", height=210 %}
 
 ## When to use
 

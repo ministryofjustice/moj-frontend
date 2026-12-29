@@ -5,7 +5,7 @@ statusDate: June 2021
 lede: "Use the badge component to highlight small details like an urgent case."
 ---
 
-{% example template="examples/default", colocated="true", height=125 %}
+{% example template="examples/default", height=125 %}
 
 ## When to use
 
@@ -17,17 +17,18 @@ In HMPPS digital services, you should only use the badge to show risk informatio
 
 ### Similar or linked components
 
-There's also the [GOV.UK tag component](https://design-system.service.gov.uk/components/tag/).
+There’s also the:
 
-The [ROSH badge](probation/components/rosh-badge/_how-to-use.md) is a variant of the badge component used to display a person's risk of serious harm band in probation and prison services.
+- [GOV.UK tag component](https://design-system.service.gov.uk/components/tag/)
+- [ROSH (risk of serious harm) badge](https://design-patterns.service.justice.gov.uk/probation/components/rosh-badge/), a variant of the badge component used to display a person’s ROSH band in probation and prison services
 
 ## How to use
 
 The default, neutral badge is blue. Alternative styles are also available, for example, green and red.
 
-{% example template="examples/complete", colocated="true", height=125 %}
+{% example template="examples/complete", height=125 %}
 
-{% example template="examples/urgent", colocated="true", height=125 %}
+{% example template="examples/urgent", height=125 %}
 
 ## Additional styles
 

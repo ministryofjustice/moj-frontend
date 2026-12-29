@@ -14,7 +14,7 @@ The stacked (or vertical) layout is the default for this component. It helps use
 The 'Add another' component has 2 layouts - view <a href="#choosing-a-layout-tab">guidance on choosing a layout</a>.
 </div>
 
-{% example template="examples/default", colocated="true", height=540 %}
+{% example template="examples/default", height=540 %}
 
 1. [Create an item name](#create-an-item-name-stacked)
 2. [Choose what to put in your 'add another' component](#choose-what-to-put-in-your-add-another-component-stacked)
@@ -105,7 +105,7 @@ Follow the [GOV.UK guidance on error messages](https://design-system.service.gov
 
 #### Handling multiple errors  
 
-{% example template="examples/stacked-errors", colocated="true", height=590 %}
+{% example template="examples/stacked-errors", height=590 %}
 
 In the example, both items contain an error. In the first item, a year is missing from the date of birth field. In the second item, the 'full name' is missing. 
 

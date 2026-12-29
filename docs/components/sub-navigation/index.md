@@ -5,7 +5,7 @@ statusDate: June 2021
 lede: "Use the sub navigation component to let users navigate sub sections in a system or service."
 ---
 
-{% example template="examples/default", colocated=true, height=150 %}
+{% example template="examples/default", height=150 %}
 
 ## When to use
 

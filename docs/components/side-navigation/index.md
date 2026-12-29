@@ -5,7 +5,7 @@ statusDate: June 2021
 lede: "Use the side navigation component to let users navigate sub sections in a system or service."
 ---
 
-{% example template="examples/default", colocated=true, height=250 %}
+{% example template="examples/default", height=250 %}
 
 ## When to use
 
@@ -23,7 +23,7 @@ The component can be configured to group navigation items into sections
 
 ### Sections
 
-{% example template="examples/sections", colocated=true, height=480 %}
+{% example template="examples/sections", height=480 %}
 
 ### New or unread items
 

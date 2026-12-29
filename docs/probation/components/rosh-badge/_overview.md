@@ -17,7 +17,7 @@ If you work outside MOJ, read the guidance on <a href="https://design-patterns.s
 
 {% endset %}
 
-{% example template="examples/default", figmaTabContent=figmaTabContent, colocated=true, height=125 %}
+{% example template="examples/default", figmaTabContent=figmaTabContent, height=125 %}
 
 ## Overview
 

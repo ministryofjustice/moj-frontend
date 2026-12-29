@@ -32,7 +32,7 @@ Common component and pattern data:
 | --- | --- |
 | `blockTitle` | Display name used in contribution/help text; defaults to the page title when omitted. |
 | `githuburl` | Link to the component or pattern discussion. |
-| `figma_link` | Figma link shown with an example when supplied. For colocated examples this comes from the containing page's data. |
+| `figma_link` | Figma link shown with an example when supplied. This comes from the containing page's data. |
 | `tabCollection` | Collection key used to find and order the pages displayed as content tabs. |
 | `tab_warning` | Warning text passed to the example shortcode. |
 
