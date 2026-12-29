@@ -17,12 +17,9 @@ The roadmap is for transparency, to help with decision making, and encourage col
 
 <hr>
 
-## Releases since October 2026
+## Releases since December 2026
 
-We released improvements to the following components, taking them from 'to be reviewed' to 'official' status:
-
-- [scrollable pane component](/components/scrollable-pane/) 
-- [MOJ header component](/components//moj-header/)
+We released improvements to the [MOJ header component](/components//moj-header/), taking it from 'to be reviewed' to 'official' status.
 
 We added 2 new building blocks:
 - [ROSH (risk of serious harm) badge component](/probation/components/rosh-badge/) for probation and prison services
